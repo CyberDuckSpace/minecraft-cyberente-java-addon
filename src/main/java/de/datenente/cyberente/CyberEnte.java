@@ -23,26 +23,26 @@
  */
 package de.datenente.cyberente;
 
+import de.datenente.cyberente.info.InfoCommand;
+import de.datenente.cyberente.welcome.WelcomeMessage;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.server.command.CommandManager;
-import net.minecraft.text.Text;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.metadata.ModMetadata;
 
-
+/** Start of the mod: connects the features with the events of Fabric. */
 public class CyberEnte implements ModInitializer {
+
+    /** The id in fabric.mod.json. */
+    public static final String MOD_ID = "cyberente";
 
     @Override
     public void onInitialize() {
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            handler.player.sendMessage(Text.literal("Willkommen auf dem Server!"), false);
-        });
+        ModMetadata metadata =
+                FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow().getMetadata();
 
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
-                dispatcher.register(CommandManager.literal("foo").executes(context -> {
-                    context.getSource().sendFeedback(() -> Text.literal("Called /foo with no arguments"), false);
-
-                    return 1;
-                })));
+        ServerPlayConnectionEvents.JOIN.register(new WelcomeMessage());
+        CommandRegistrationCallback.EVENT.register(new InfoCommand(metadata));
     }
 }

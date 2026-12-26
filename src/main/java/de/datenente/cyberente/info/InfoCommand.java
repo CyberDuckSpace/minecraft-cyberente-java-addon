@@ -21,15 +21,35 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.client;
+package de.datenente.cyberente.info;
 
-import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.CommandDispatcher;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.loader.api.metadata.ModMetadata;
+import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
 
-public class CyberEnteDataGenerator implements DataGeneratorEntrypoint {
+/** /cyberente shows the name and the version of the mod. */
+public class InfoCommand implements CommandRegistrationCallback {
+
+    private final Component info;
+
+    public InfoCommand(ModMetadata metadata) {
+        this.info = Component.literal(
+                metadata.getName() + " v" + metadata.getVersion().getFriendlyString());
+    }
 
     @Override
-    public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
-        FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
+    public void register(
+            CommandDispatcher<CommandSourceStack> dispatcher,
+            CommandBuildContext context,
+            Commands.CommandSelection selection) {
+        dispatcher.register(Commands.literal("cyberente").executes(command -> {
+            command.getSource().sendSuccess(() -> this.info, false);
+            return Command.SINGLE_SUCCESS;
+        }));
     }
 }
