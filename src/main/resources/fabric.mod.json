@@ -3,30 +3,23 @@
   "id": "cyberente",
   "version": "${version}",
   "name": "CyberEnte",
-  "description": "",
-  "authors": [],
-  "contact": {},
+  "description": "v${version} – Fabric-Mod für den privaten CyberEnte-Server.",
+  "authors": ["CyberEnte", "KeksGauner"],
+  "contact": {
+    "homepage": "https://cyberduckspace.de",
+    "sources": "https://github.com/keksgauner/minecraft-cyberente-mod",
+    "issues": "https://github.com/keksgauner/minecraft-cyberente-mod/issues"
+  },
   "license": "MIT",
   "icon": "assets/cyberente/icon.png",
   "environment": "server",
   "entrypoints": {
-    "fabric-datagen": [
-      "de.datenente.cyberente.client.CyberEnteDataGenerator"
-    ],
-    "main": [
-      "de.datenente.cyberente.CyberEnte"
-    ]
+    "main": ["de.datenente.cyberente.CyberEnte"]
   },
-  "mixins": [
-    "cyberente.mixins.json",
-    {
-      "config": "cyberente.client.mixins.json",
-      "environment": "client"
-    }
-  ],
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "fabric": "*",
-    "minecraft": "${minecraft_version}"
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
   }
 }
