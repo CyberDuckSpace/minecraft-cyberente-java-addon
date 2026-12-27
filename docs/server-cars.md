@@ -15,7 +15,8 @@ Es reicht, wenn der Spieler die Mod hat. Fahren und Schaden macht weiter der Ser
 Code: `src/client/java/de/datenente/cyberente/client/servercars`
 
 1. **Melden** (`ServerCars`): Die Mod registriert den Kanal `cyberente:cars`. Darüber wird nichts geschickt; der Server
-   sieht nur, dass es die Mod gibt.
+   sieht nur, dass es die Mod gibt. Der Kanal `cyberente:mod/<Version>` nennt ihm die Version (`VersionPayload`), so kann er
+   auf eine neuere hinweisen.
 2. **Erkennen** (`CarNames`): Ein Auto ist ein Item-Display mit einem Item-Modell `cyberente:car_…`.
 3. **Zerlegen** (`CarParts`): Beim Laden sucht die Mod im Modell vier Reifen (Textur `cyberente:item/car/tire`) und nimmt
    alles, was in ihnen liegt, als Rad. Neue Autos im Pack gehen damit von selbst.
