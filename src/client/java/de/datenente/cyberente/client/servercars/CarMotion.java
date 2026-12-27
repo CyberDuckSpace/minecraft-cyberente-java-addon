@@ -81,7 +81,7 @@ class CarMotion {
         this.distance = driven;
         this.last = this.now;
         this.now = new Pose(
-                this.last.rolled + Mth.clamp(driven, -MAX_ROLL_PER_TICK, MAX_ROLL_PER_TICK),
+                this.last.rolled + Math.clamp(driven, -MAX_ROLL_PER_TICK, MAX_ROLL_PER_TICK),
                 Mth.approach(this.last.steering, steeringOf(driven, turn), STEERING_ANGLE_PER_TICK),
                 Mth.lerp(SPRING, this.last.pitch, pitch),
                 Mth.lerp(SPRING, this.last.lean, lean));
@@ -102,11 +102,11 @@ class CarMotion {
     static float steeringOf(double distance, double turn) {
         if (Math.abs(distance) < MIN_STEERING_DISTANCE) return 0.0F;
         float angle = (float) Math.toDegrees(Math.atan(-turn * WHEELBASE / distance));
-        return Mth.clamp(angle, -MAX_STEERING_ANGLE, MAX_STEERING_ANGLE);
+        return Math.clamp(angle, -MAX_STEERING_ANGLE, MAX_STEERING_ANGLE);
     }
 
     private static float tilt(double degrees, float max) {
-        return (float) Mth.clamp(degrees, -max, max);
+        return (float) Math.clamp(degrees, -max, max);
     }
 
     /** The turn of a wheel in radians, going up when the car drives forward. */
