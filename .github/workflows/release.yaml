@@ -21,7 +21,7 @@ on:
 
 env:
   # --- per repository -------------------------------------------------------
-  RELEASE_NAME: CyberEnte Java-Add-on       # title: "<RELEASE_NAME> <tag>"
+  RELEASE_NAME: CyberEnte Java-Addon        # title: "<RELEASE_NAME> <tag>"
   VERSION_COMMAND: sed -n 's/^version *= *//p' gradle.properties  # prints the version
   GRADLE_TASK: build                        # task that produces the jars
   ARTIFACTS: |                              # one glob per line, ! excludes
