@@ -25,11 +25,11 @@ env:
   VERSION_COMMAND: sed -n 's/^version *= *//p' gradle.properties  # prints the version
   GRADLE_TASK: build                        # task that produces the jars
   ARTIFACTS: |                              # one glob per line, ! excludes
-    build/libs/CyberEnte-fabric.jar
+    build/libs/CyberEnte-fabric-*.jar
   SUBMODULES: 'false'                       # false, true or recursive
   NOTES_HEADER: |                           # markdown above the changelog
     ## Installation
-    `CyberEnte-fabric.jar` und die [Fabric API](https://modrinth.com/mod/fabric-api) in den `mods/`-Ordner legen (Minecraft 26.3 mit Fabric, Java 25). Auf Servern brauchen Server und alle Spieler die Mod.
+    `CyberEnte-fabric-….jar` (unten) und die [Fabric API](https://modrinth.com/mod/fabric-api) in den `mods/`-Ordner legen (Minecraft 26.3 mit Fabric, Java 25). Auf Servern brauchen Server und alle Spieler die Mod. Beim Aktualisieren die alte Datei löschen.
   # ---------------------------------------------------------------------------
   JAVA_VERSION: '25'
 
