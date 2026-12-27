@@ -49,7 +49,8 @@ public class BattleCarGameTest {
         Mob cow = mob(helper, EntityTypes.COW);
         double start = cow.getZ();
         driver.setLastClientInput(SPACE);
-        helper.runAfterDelay(5, () -> {
+        helper.runAfterDelay(2, () -> helper.assertTrue(cow.isAlive(), "the mouth opens before it bites"));
+        helper.runAfterDelay(10, () -> {
             helper.assertTrue(cow.getHealth() <= 0.0F, "10 damage kill a cow");
             helper.assertTrue(cow.getLastHurtByPlayer() == driver, "the driver gets the kill");
             helper.assertTrue(cow.getZ() > start, "the cow flies forward");
@@ -97,7 +98,7 @@ public class BattleCarGameTest {
         wolf.tame(driver);
         Mob villager = mob(helper, EntityTypes.VILLAGER);
         driver.setLastClientInput(SPACE);
-        helper.runAfterDelay(5, () -> {
+        helper.runAfterDelay(10, () -> {
             helper.assertValueEqual(wolf.getHealth(), wolf.getMaxHealth(), "health of the wolf");
             helper.assertValueEqual(villager.getHealth(), villager.getMaxHealth(), "health of the villager");
             helper.succeed();

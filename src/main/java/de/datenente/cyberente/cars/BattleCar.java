@@ -55,7 +55,6 @@ import org.jspecify.annotations.Nullable;
 public class BattleCar extends VehicleEntity {
 
     private static final byte EVENT_STRIKE = 70;
-    private static final int STRIKE_ANIMATION_TICKS = 8;
     private static final int SEATS = 2;
     private static final float STEP_HEIGHT = 1.0625F;
     private static final double GRAVITY = 0.08;
@@ -69,6 +68,7 @@ public class BattleCar extends VehicleEntity {
 
     private final InterpolationHandler interpolation = new InterpolationHandler(this, 3);
     private final CarRam ram = new CarRam(this);
+    private final WheelAnimation wheels = new WheelAnimation();
     private double speed;
     private float turn;
     private int strikeTicks;
@@ -95,8 +95,8 @@ public class BattleCar extends VehicleEntity {
         this.applyEffectsFromBlocks();
         if (this.level() instanceof ServerLevel serverLevel) {
             this.tickRam(serverLevel);
-        } else if (this.strikeTicks > 0) {
-            this.strikeTicks--;
+        } else {
+            this.tickAnimations();
         }
     }
 
@@ -139,7 +139,7 @@ public class BattleCar extends VehicleEntity {
     private void tickRam(ServerLevel level) {
         Vec3 movement = this.lastPosition == null ? Vec3.ZERO : this.position().subtract(this.lastPosition);
         this.lastPosition = this.position();
-        this.ram.tick();
+        this.ram.tick(level);
         if (!(this.getControllingPassenger() instanceof ServerPlayer driver)) {
             return;
         }
@@ -152,16 +152,40 @@ public class BattleCar extends VehicleEntity {
     @Override
     public void handleEntityEvent(byte id) {
         if (id == EVENT_STRIKE) {
-            this.strikeTicks = STRIKE_ANIMATION_TICKS;
+            this.strikeTicks = StrikeAnimation.LENGTH_TICKS;
         } else {
             super.handleEntityEvent(id);
         }
     }
 
-    /** How far the ram is out: 0 = in, 1 = completely out. */
-    public float getRamExtension(float partialTicks) {
-        float ticksLeft = Math.max(this.strikeTicks - partialTicks, 0.0F);
-        return Mth.sin(ticksLeft / STRIKE_ANIMATION_TICKS * Mth.PI);
+    // endregion
+
+    // region Animations (client only)
+
+    private void tickAnimations() {
+        if (this.strikeTicks > 0) {
+            this.strikeTicks--;
+        }
+        double distance = this.position().subtract(this.xo, this.yo, this.zo).dot(this.getForward());
+        this.wheels.tick(distance, this.steering(distance));
+    }
+
+    /** Only the client of the driver knows the keys, the others see how the car turns. */
+    private float steering(double distance) {
+        LivingEntity driver = this.getControllingPassenger();
+        if (driver != null && this.isLocalInstanceAuthoritative()) {
+            return Math.signum(driver.xxa);
+        }
+        return WheelAnimation.steeringOf(distance, Mth.wrapDegrees(this.getYRot() - this.yRotO));
+    }
+
+    /** Ticks since the mouth began to strike, for {@link StrikeAnimation}. */
+    public float getStrikeTime(float partialTicks) {
+        return StrikeAnimation.LENGTH_TICKS - Math.max(this.strikeTicks - partialTicks, 0.0F);
+    }
+
+    public WheelAnimation getWheels() {
+        return this.wheels;
     }
 
     // endregion
