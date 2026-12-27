@@ -32,8 +32,10 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
-/** /cyberente shows the name and the version of the mod. */
+/** /cyberentemod shows the name and the version of the mod. */
 public class InfoCommand implements CommandRegistrationCallback {
+
+    private static final String COMMAND = "cyberentemod";
 
     private final Component info;
 
@@ -47,7 +49,7 @@ public class InfoCommand implements CommandRegistrationCallback {
             CommandDispatcher<CommandSourceStack> dispatcher,
             CommandBuildContext context,
             Commands.CommandSelection selection) {
-        dispatcher.register(Commands.literal("cyberente").executes(command -> {
+        dispatcher.register(Commands.literal(COMMAND).executes(command -> {
             command.getSource().sendSuccess(() -> this.info, false);
             return Command.SINGLE_SUCCESS;
         }));

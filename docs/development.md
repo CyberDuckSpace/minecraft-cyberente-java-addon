@@ -4,7 +4,7 @@
 |---|---|
 | `CyberEnte.java` | Start der Mod, verbindet die Funktionen mit Fabric |
 | `cars/` | Das Auto: Fahren (`CarPhysics`), Schaden (`CarRam`, `RamDamage`), Animationen (`StrikeAnimation`, `WheelAnimation`), Item und Registrierung |
-| `info/` | Befehl `/cyberente` |
+| `info/` | Befehl `/cyberentemod` |
 | `welcome/` | Begrüßung |
 
 Die Darstellung liegt in `src/client`, die Tests in `src/test` und `src/gametest`.
