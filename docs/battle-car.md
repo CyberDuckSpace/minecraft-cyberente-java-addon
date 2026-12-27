@@ -8,7 +8,7 @@
 | Rechtsklick auf das Auto | einsteigen (2 Plätze, der erste fährt) |
 | **W / S** | Gas / Bremse und rückwärts |
 | **A / D** | lenken |
-| **Leertaste** | Ramme ausfahren: 5 Herzen Schaden, trifft Mobs bis etwa 2 Blöcke vor dem Auto, einmal pro Sekunde |
+| **Leertaste** | zubeißen: Das Maul reißt auf, schießt vor und schnappt zu. 5 Herzen Schaden, trifft Mobs bis etwa 2 Blöcke vor dem Auto, einmal pro Sekunde |
 | **Schleichen** | aussteigen |
 
 - **Rammen:** Ab 14 km/h verletzt das Auto Mobs, die ihm im Weg stehen. Bei Vollgas (54 km/h) sind es 12 Herzen, das reicht

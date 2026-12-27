@@ -9,6 +9,126 @@
       {
         "type": "minecraft:model",
         "model": "cyberente_addon:item/battle_car_ram"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "cyberente_addon:item/battle_car_jaw_upper"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "cyberente_addon:item/battle_car_jaw_lower"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "cyberente_addon:item/battle_car_wheel",
+        "transformation": {
+          "translation": [
+            -0.4375,
+            -0.34375,
+            -0.46875
+          ],
+          "left_rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "right_rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "cyberente_addon:item/battle_car_wheel",
+        "transformation": {
+          "translation": [
+            0.4375,
+            -0.34375,
+            -0.46875
+          ],
+          "left_rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "right_rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "cyberente_addon:item/battle_car_wheel",
+        "transformation": {
+          "translation": [
+            -0.4375,
+            -0.34375,
+            0.53125
+          ],
+          "left_rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "right_rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "cyberente_addon:item/battle_car_wheel",
+        "transformation": {
+          "translation": [
+            0.4375,
+            -0.34375,
+            0.53125
+          ],
+          "left_rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "right_rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
       }
     ]
   }

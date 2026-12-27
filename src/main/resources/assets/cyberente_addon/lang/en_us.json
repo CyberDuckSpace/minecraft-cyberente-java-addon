@@ -1,7 +1,7 @@
 {
   "item.cyberente_addon.battle_car": "Battle Car",
   "entity.cyberente_addon.battle_car": "Battle Car",
-  "item.cyberente_addon.battle_car.controls": "WASD: drive · Space: ram",
+  "item.cyberente_addon.battle_car.controls": "WASD: drive · Space: bite",
   "death.attack.cyberente_addon.battle_car": "%1$s was rammed by a battle car",
   "death.attack.cyberente_addon.battle_car.player": "%1$s was rammed by the battle car of %2$s"
 }

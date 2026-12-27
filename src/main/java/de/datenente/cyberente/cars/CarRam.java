@@ -23,6 +23,8 @@
  */
 package de.datenente.cyberente.cars;
 
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -35,7 +37,7 @@ import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** The weapon of the car (server only): hits mobs while driving and when the ram shoots forward. */
+/** The weapon of the car (server only): hits mobs while driving and bites when the mouth shoots forward. */
 class CarRam {
 
     private static final int COOLDOWN_TICKS = 20;
@@ -45,17 +47,24 @@ class CarRam {
     private static final double STRIKE_REACH = 2.0;
     private static final double IMPACT_KNOCKBACK = 1.0;
     private static final double STRIKE_KNOCKBACK = 1.5;
+    private static final double MOUTH_DISTANCE = 2.9;
+    private static final double MOUTH_HEIGHT = 0.5;
+    private static final int SPARKS = 15;
 
     private final BattleCar car;
     private int cooldown;
+    private int ticksToBite;
 
     CarRam(BattleCar car) {
         this.car = car;
     }
 
-    void tick() {
+    void tick(ServerLevel level) {
         if (this.cooldown > 0) {
             this.cooldown--;
+        }
+        if (this.ticksToBite > 0 && --this.ticksToBite == 0) {
+            this.bite(level);
         }
     }
 
@@ -69,16 +78,36 @@ class CarRam {
         }
     }
 
-    /** @return false while the ram is still moving back */
+    /**
+     * Opens the mouth, the bite follows when it is out.
+     *
+     * @return false while the mouth is still moving back
+     */
     boolean strike(ServerLevel level) {
         if (this.cooldown > 0) {
             return false;
         }
         this.cooldown = COOLDOWN_TICKS;
+        this.ticksToBite = StrikeAnimation.BITE_TICK;
         this.playSound(level, SoundEvents.PISTON_EXTEND);
-        AABB area = this.bumper().expandTowards(this.car.getForward().scale(STRIKE_REACH));
-        this.hit(level, area, RamDamage.STRIKE, STRIKE_KNOCKBACK);
         return true;
+    }
+
+    private void bite(ServerLevel level) {
+        this.playSound(level, SoundEvents.EVOKER_FANGS_ATTACK);
+        this.showSparks(level, ParticleTypes.ELECTRIC_SPARK);
+        AABB area = this.bumper().expandTowards(this.car.getForward().scale(STRIKE_REACH));
+        if (this.hit(level, area, RamDamage.STRIKE, STRIKE_KNOCKBACK)) {
+            this.showSparks(level, ParticleTypes.CRIT);
+        }
+    }
+
+    private void showSparks(ServerLevel level, ParticleOptions particle) {
+        Vec3 mouth = this.car
+                .position()
+                .add(this.car.getForward().scale(MOUTH_DISTANCE))
+                .add(0.0, MOUTH_HEIGHT, 0.0);
+        level.sendParticles(particle, mouth.x, mouth.y, mouth.z, SPARKS, 0.4, 0.2, 0.4, 0.4);
     }
 
     private AABB bumper() {
@@ -89,7 +118,8 @@ class CarRam {
         return AABB.ofSize(center, WIDTH, HEIGHT, WIDTH);
     }
 
-    private void hit(ServerLevel level, AABB area, float damage, double knockback) {
+    /** @return whether a mob was hurt */
+    private boolean hit(ServerLevel level, AABB area, float damage, double knockback) {
         DamageSource source =
                 level.damageSources().source(CarContent.RAM_DAMAGE, this.car, this.car.getControllingPassenger());
         Vec3 forward = this.car.getForward();
@@ -103,6 +133,7 @@ class CarRam {
         if (hitSomething) {
             this.playSound(level, SoundEvents.PLAYER_ATTACK_KNOCKBACK);
         }
+        return hitSomething;
     }
 
     /** Pets, villagers and passengers are safe. */

@@ -1,7 +1,7 @@
 {
   "item.cyberente_addon.battle_car": "Kampfauto",
   "entity.cyberente_addon.battle_car": "Kampfauto",
-  "item.cyberente_addon.battle_car.controls": "WASD: fahren · Leertaste: Ramme",
+  "item.cyberente_addon.battle_car.controls": "WASD: fahren · Leertaste: zubeißen",
   "death.attack.cyberente_addon.battle_car": "%1$s wurde vom Kampfauto gerammt",
   "death.attack.cyberente_addon.battle_car.player": "%1$s wurde vom Kampfauto von %2$s gerammt"
 }
