@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2025 KeksGauner, CyberEnte
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,19 +21,25 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.addon.client.cars;
+package de.datenente.cyberente.cars;
 
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** What the renderer needs to know about a car in this frame. */
-public class BattleCarRenderState extends EntityRenderState {
+import org.junit.jupiter.api.Test;
 
-    final ItemStackRenderState body = new ItemStackRenderState();
-    final ItemStackRenderState ram = new ItemStackRenderState();
-    float yaw;
-    float hurtTime;
-    float hurtDirection;
-    float damage;
-    float ramExtension;
+class RamDamageTest {
+
+    @Test
+    void slowOrBackwardsIsHarmless() {
+        assertEquals(0.0F, RamDamage.ofImpact(0.1));
+        assertEquals(0.0F, RamDamage.ofImpact(-0.5));
+    }
+
+    @Test
+    void fasterHurtsMoreUpToTheTopSpeed() {
+        assertTrue(RamDamage.ofImpact(0.3) < RamDamage.ofImpact(0.6));
+        // Two position packets in one tick must not double the damage.
+        assertEquals(RamDamage.ofImpact(CarPhysics.MAX_SPEED), RamDamage.ofImpact(2 * CarPhysics.MAX_SPEED));
+    }
 }

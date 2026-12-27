@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2025 KeksGauner, CyberEnte
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,9 +21,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.addon.test;
+package de.datenente.cyberente.test;
 
-import de.datenente.cyberente.addon.cars.BattleCar;
+import de.datenente.cyberente.cars.BattleCar;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;

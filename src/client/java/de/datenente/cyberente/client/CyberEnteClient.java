@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2025 KeksGauner, CyberEnte
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,15 +21,15 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.addon.client;
+package de.datenente.cyberente.client;
 
-import de.datenente.cyberente.addon.cars.CarContent;
-import de.datenente.cyberente.addon.client.cars.BattleCarRenderer;
+import de.datenente.cyberente.cars.CarContent;
+import de.datenente.cyberente.client.cars.BattleCarRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
-/** Client part of the add-on: how the content looks. */
-public class CyberEnteAddonClient implements ClientModInitializer {
+/** Client part of the mod: how the content looks. */
+public class CyberEnteClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {

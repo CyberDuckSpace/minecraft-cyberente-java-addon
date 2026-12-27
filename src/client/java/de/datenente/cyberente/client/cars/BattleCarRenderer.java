@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2025 KeksGauner, CyberEnte
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,14 +21,13 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.addon.client.cars;
+package de.datenente.cyberente.client.cars;
 
 import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import de.datenente.cyberente.addon.CyberEnteAddon;
-import de.datenente.cyberente.addon.cars.BattleCar;
-import de.datenente.cyberente.addon.cars.CarContent;
+import de.datenente.cyberente.cars.BattleCar;
+import de.datenente.cyberente.cars.CarContent;
 import java.util.function.Supplier;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -65,7 +64,7 @@ public class BattleCarRenderer extends EntityRenderer<BattleCar, BattleCarRender
 
     private static ItemStack partOf(String model) {
         ItemStack part = new ItemStack(CarContent.BATTLE_CAR_ITEM);
-        part.set(DataComponents.ITEM_MODEL, CyberEnteAddon.id(model));
+        part.set(DataComponents.ITEM_MODEL, CarContent.id(model));
         return part;
     }
 

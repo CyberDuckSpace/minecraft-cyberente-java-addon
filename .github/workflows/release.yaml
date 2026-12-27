@@ -21,15 +21,15 @@ on:
 
 env:
   # --- per repository -------------------------------------------------------
-  RELEASE_NAME: CyberEnte Java-Add-on (Fabric)  # title: "<RELEASE_NAME> <tag>"
+  RELEASE_NAME: CyberEnte Java-Add-on       # title: "<RELEASE_NAME> <tag>"
   VERSION_COMMAND: sed -n 's/^version *= *//p' gradle.properties  # prints the version
   GRADLE_TASK: build                        # task that produces the jars
   ARTIFACTS: |                              # one glob per line, ! excludes
-    build/libs/CyberEnte-Addon-fabric.jar
+    build/libs/CyberEnte-fabric.jar
   SUBMODULES: 'false'                       # false, true or recursive
   NOTES_HEADER: |                           # markdown above the changelog
     ## Installation
-    `CyberEnte-Addon-fabric.jar` und die [Fabric API](https://modrinth.com/mod/fabric-api) in den `mods/`-Ordner legen (Minecraft 26.2 mit Fabric). Auf Servern brauchen Server und Spieler das Add-on.
+    `CyberEnte-fabric.jar` und die [Fabric API](https://modrinth.com/mod/fabric-api) in den `mods/`-Ordner legen (Minecraft 26.2 mit Fabric, Java 25). Auf Servern brauchen Server und alle Spieler die Mod.
   # ---------------------------------------------------------------------------
   JAVA_VERSION: '25'
 

@@ -10,7 +10,7 @@ repositories {
 loom {
     splitEnvironmentSourceSets()
     mods {
-        cyberente_addon {
+        cyberente {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }
@@ -21,7 +21,7 @@ loom {
 fabricApi {
     configureTests {
         createSourceSet = true
-        modId = 'cyberente_addon_test'
+        modId = 'cyberente_test'
     }
 }
 
@@ -59,7 +59,7 @@ test {
 }
 
 jar {
-    archiveFileName = 'CyberEnte-Addon-fabric.jar'
+    archiveFileName = 'CyberEnte-fabric.jar'
     from 'LICENSE'
 }
 
@@ -69,20 +69,29 @@ build {
 
 spotless {
     groovyGradle {
-        target '*.gradle'
+        target fileTree(".") {
+            include("**/*.gradle")
+            exclude("**/build/**", "**/build-*/**")
+        }
         greclipse()
         leadingTabsToSpaces(4)
         trimTrailingWhitespace()
         endWithNewline()
     }
     format "misc", {
-        target '*.md', '.gitignore', 'LICENSE_HEADER', '.github/**/*.yaml', 'src/**/*.json'
+        target fileTree(".") {
+            include("**/*.md", "**/.gitignore", "LICENSE_HEADER", "**/*.yaml", "**/*.yml", "**/*.json")
+            exclude("**/build/**", "**/build-*/**", "**/*.gradle")
+        }
         trimTrailingWhitespace()
         leadingTabsToSpaces(2)
         endWithNewline()
     }
     java {
-        target 'src/**/*.java'
+        target fileTree(".") {
+            include("**/*.java")
+            exclude("**/build/**", "**/build-*/**")
+        }
         toggleOffOn()
         palantirJavaFormat()
         removeUnusedImports()

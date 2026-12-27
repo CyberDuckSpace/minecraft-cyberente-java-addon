@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2025 KeksGauner, CyberEnte
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,24 +21,21 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.addon;
+package de.datenente.cyberente.welcome;
 
-import de.datenente.cyberente.addon.cars.CarContent;
-import net.fabricmc.api.ModInitializer;
-import net.minecraft.resources.Identifier;
+import net.fabricmc.fabric.api.networking.v1.PacketSender;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 
-/** Start of the add-on: registers the content of all features. */
-public class CyberEnteAddon implements ModInitializer {
+/** Greets players when they join a server, not in single player. */
+public class WelcomeMessage implements ServerPlayConnectionEvents.Join {
 
-    /** The id in fabric.mod.json and of all content. Never change it, or worlds lose their cars. */
-    public static final String MOD_ID = "cyberente_addon";
-
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MOD_ID, path);
-    }
+    private static final Component TEXT = Component.literal("Willkommen auf dem Server!");
 
     @Override
-    public void onInitialize() {
-        CarContent.register();
+    public void onPlayReady(ServerGamePacketListenerImpl handler, PacketSender sender, MinecraftServer server) {
+        if (server.isDedicatedServer()) handler.player.sendSystemMessage(TEXT);
     }
 }

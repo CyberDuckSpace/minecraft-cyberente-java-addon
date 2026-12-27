@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2025 KeksGauner, CyberEnte
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.addon;
+package de.datenente.cyberente;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -32,31 +32,49 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-/** Checks the built resources. */
-class ResourcesTest {
+/** Checks the built fabric.mod.json. */
+class ModMetadataTest {
 
-    private static JsonObject read(String path) throws IOException {
-        try (Reader reader =
-                new InputStreamReader(ResourcesTest.class.getResourceAsStream(path), StandardCharsets.UTF_8)) {
+    private static final String VERSION = System.getProperty("mod.version");
+    private static JsonObject metadata;
+
+    @BeforeAll
+    static void read() throws IOException {
+        try (Reader reader = new InputStreamReader(
+                CyberEnte.class.getResourceAsStream("/fabric.mod.json"), StandardCharsets.UTF_8)) {
+            metadata = JsonParser.parseReader(reader).getAsJsonObject();
+        }
+    }
+
+    @Test
+    void descriptionStartsWithTheVersion() {
+        assertEquals(VERSION, metadata.get("version").getAsString());
+        assertTrue(metadata.get("description").getAsString().startsWith("v" + VERSION + " – "));
+    }
+
+    @Test
+    void languagesHaveTheSameTexts() throws IOException {
+        assertEquals(texts("en_us").keySet(), texts("de_de").keySet());
+    }
+
+    private static JsonObject texts(String language) throws IOException {
+        String path = "/assets/cyberente_addon/lang/" + language + ".json";
+        try (Reader reader = new InputStreamReader(CyberEnte.class.getResourceAsStream(path), StandardCharsets.UTF_8)) {
             return JsonParser.parseReader(reader).getAsJsonObject();
         }
     }
 
     @Test
-    void descriptionStartsWithTheVersion() throws IOException {
-        String version = System.getProperty("mod.version");
-        JsonObject metadata = read("/fabric.mod.json");
-        assertEquals(CyberEnteAddon.MOD_ID, metadata.get("id").getAsString());
-        assertEquals(version, metadata.get("version").getAsString());
-        assertTrue(metadata.get("description").getAsString().startsWith("v" + version + " – "));
-    }
-
-    @Test
-    void languagesHaveTheSameTexts() throws IOException {
+    void idAndEntrypointMatchTheCode() {
+        assertEquals(CyberEnte.MOD_ID, metadata.get("id").getAsString());
         assertEquals(
-                read("/assets/cyberente_addon/lang/en_us.json").keySet(),
-                read("/assets/cyberente_addon/lang/de_de.json").keySet());
+                CyberEnte.class.getName(),
+                metadata.getAsJsonObject("entrypoints")
+                        .getAsJsonArray("main")
+                        .get(0)
+                        .getAsString());
     }
 }
