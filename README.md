@@ -1,6 +1,6 @@
-![CyberEnte Java-Add-on](images/banner.png)
+![CyberEnte Java-Addon](images/banner.png)
 
-> CyberEnte Java-Add-on – Fabric-Mod für Minecraft: Kampfauto, Begrüßung und mehr. Für den CyberEnte-Server.
+> CyberEnte Java-Addon – Fabric-Mod für Minecraft: Kampfauto, Begrüßung und mehr. Für den CyberEnte-Server.
 
 [![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-java-addon?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest)
 [![Build](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-java-addon/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-java-addon/actions)
@@ -20,7 +20,7 @@ Eine alte `CyberEnte-Addon-fabric.jar` vorher entfernen. Autos in bestehenden We
 ## 📚 Mehr
 
 [Kampfauto: Steuerung und Rezept](docs/battle-car.md) · [Entwickeln](docs/development.md) ·
-[Bedrock-Add-on](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon) · [Wie alles zusammenhängt](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/architecture.md)
+[Bedrock-Addon](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon) · [Wie alles zusammenhängt](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/architecture.md)
 
 ## 🧪 Selbst bauen
 
