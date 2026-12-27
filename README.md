@@ -11,6 +11,7 @@
 ## 📦 Inhalt
 
 - 🚗 [Kampfauto](docs/battle-car.md), das Mobs rammt und beißt
+- 🛞 [Autos des CyberEnte-Servers](docs/server-cars.md) mit drehenden und lenkenden Rädern
 - 👋 Begrüßung beim Betreten des Servers
 - ℹ️ `/cyberentemod` zeigt die installierte Version
 
@@ -19,7 +20,8 @@
 1. Installiere [Fabric](https://fabricmc.net/use/installer/) für Minecraft 26.2 (Java 25) und die
    [Fabric API](https://modrinth.com/mod/fabric-api).
 2. Lege [`CyberEnte-fabric.jar`](https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest) in den
-   `mods`-Ordner. Auf einem Fabric-Server brauchen der Server und alle Spieler die Mod.
+   `mods`-Ordner. Auf einem Fabric-Server brauchen der Server und alle Spieler die Mod. Für die Autos des
+   CyberEnte-Servers reicht sie beim Spieler.
 
 Eine alte `CyberEnte-Addon-fabric.jar` vorher entfernen. Autos in bestehenden Welten bleiben erhalten.
 
