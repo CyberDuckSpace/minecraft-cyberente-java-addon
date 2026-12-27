@@ -23,8 +23,12 @@
  */
 package de.datenente.cyberente.cars;
 
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -37,11 +41,13 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.phys.Vec3;
 
-/** Everything of the cars that Minecraft has to know: entity, item and damage type. */
+/** Everything of the cars that Minecraft has to know: entities, items and the damage type. */
 public final class CarContent {
 
     /**
@@ -51,6 +57,7 @@ public final class CarContent {
     private static final String NAMESPACE = "cyberente_addon";
 
     private static final String BATTLE_CAR_ID = "battle_car";
+    private static final float CAR_WIDTH = 1.6F;
     // Seen in driving direction: +X is left, +Z is front. The first seat is the driver.
     private static final Vec3 DRIVER_SEAT = new Vec3(0.31, 0.65, -0.25);
     private static final Vec3 PASSENGER_SEAT = new Vec3(-0.31, 0.65, -0.25);
@@ -59,7 +66,27 @@ public final class CarContent {
             ResourceKey.create(Registries.DAMAGE_TYPE, id(BATTLE_CAR_ID));
 
     public static final EntityType<BattleCar> BATTLE_CAR = registerEntity();
-    public static final Item BATTLE_CAR_ITEM = registerItem();
+    public static final Item BATTLE_CAR_ITEM = registerItem(
+            BATTLE_CAR_ID,
+            "item.cyberente_addon.battle_car.controls",
+            properties -> new CarItem(BATTLE_CAR, properties));
+
+    private static final Map<CarModel, EntityType<ColoredCar>> COLORED_CARS = new EnumMap<>(CarModel.class);
+    private static final Map<CarModel, Item> COLORED_CAR_ITEMS = new EnumMap<>(CarModel.class);
+
+    static {
+        for (CarModel model : CarModel.values()) {
+            EntityType<ColoredCar> type = registerEntity(model);
+            COLORED_CARS.put(model, type);
+            COLORED_CAR_ITEMS.put(
+                    model,
+                    registerItem(
+                            model.id(),
+                            "item.cyberente_addon.colored_car.controls",
+                            properties -> new ColoredCarItem(
+                                    type, properties.component(DataComponents.BASE_COLOR, CarModel.DEFAULT_COLOR))));
+        }
+    }
 
     private CarContent() {}
 
@@ -67,17 +94,44 @@ public final class CarContent {
         return Identifier.fromNamespaceAndPath(NAMESPACE, path);
     }
 
-    /** Loads this class, which registers entity and item, and adds the item to the creative menu. */
+    public static EntityType<ColoredCar> entityOf(CarModel model) {
+        return COLORED_CARS.get(model);
+    }
+
+    public static Item itemOf(CarModel model) {
+        return COLORED_CAR_ITEMS.get(model);
+    }
+
+    public static ItemStack coloredItem(CarModel model, DyeColor color) {
+        ItemStack item = new ItemStack(itemOf(model));
+        item.set(DataComponents.BASE_COLOR, color);
+        return item;
+    }
+
+    /** Loads this class, which registers entities and items, and adds the items to the creative menu. */
     public static void register() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
                 .register(output -> output.accept(BATTLE_CAR_ITEM));
+        Registry.register(
+                BuiltInRegistries.CREATIVE_MODE_TAB,
+                id("cars"),
+                FabricCreativeModeTab.builder()
+                        .title(Component.translatable("itemGroup.cyberente_addon.cars"))
+                        .icon(() -> coloredItem(CarModel.SPORTS, CarModel.DEFAULT_COLOR))
+                        .displayItems((parameters, output) -> {
+                            output.accept(BATTLE_CAR_ITEM);
+                            for (CarModel model : CarModel.values()) {
+                                CarModel.COLORS.forEach(color -> output.accept(coloredItem(model, color)));
+                            }
+                        })
+                        .build());
     }
 
     private static EntityType<BattleCar> registerEntity() {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(BATTLE_CAR_ID));
         EntityType<BattleCar> type = EntityType.Builder.<BattleCar>of(BattleCar::new, MobCategory.MISC)
                 .noLootTable()
-                .sized(1.6F, 1.8F)
+                .sized(CAR_WIDTH, 1.8F)
                 .passengerAttachments(DRIVER_SEAT, PASSENGER_SEAT)
                 .fireImmune()
                 .clientTrackingRange(10)
@@ -85,16 +139,26 @@ public final class CarContent {
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type);
     }
 
-    private static Item registerItem() {
-        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id(BATTLE_CAR_ID));
-        Component controls = Component.translatable("item.cyberente_addon.battle_car.controls")
-                .withStyle(ChatFormatting.GRAY);
-        return Registry.register(
-                BuiltInRegistries.ITEM,
-                key,
-                new BattleCarItem(new Item.Properties()
-                        .stacksTo(1)
-                        .component(DataComponents.LORE, new ItemLore(List.of(controls)))
-                        .setId(key)));
+    private static EntityType<ColoredCar> registerEntity(CarModel model) {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(model.id()));
+        EntityType<ColoredCar> type = EntityType.Builder.<ColoredCar>of(
+                        (entityType, level) -> new ColoredCar(model, entityType, level), MobCategory.MISC)
+                .noLootTable()
+                .sized(CAR_WIDTH, model.height())
+                .passengerAttachments(model.seats().toArray(Vec3[]::new))
+                .fireImmune()
+                .clientTrackingRange(10)
+                .build(key);
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type);
+    }
+
+    private static Item registerItem(String id, String controlsKey, Function<Item.Properties, Item> factory) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id(id));
+        Component controls = Component.translatable(controlsKey).withStyle(ChatFormatting.GRAY);
+        Item.Properties properties = new Item.Properties()
+                .stacksTo(1)
+                .component(DataComponents.LORE, new ItemLore(List.of(controls)))
+                .setId(key);
+        return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties));
     }
 }

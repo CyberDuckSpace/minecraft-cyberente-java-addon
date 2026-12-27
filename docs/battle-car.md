@@ -17,10 +17,4 @@
 - **Abbauen:** mit ein paar Schlägen, das Auto fällt als Item heraus. Der Fahrer kann es nicht selbst beschädigen.
 - Es fährt einen Block hohe Stufen hoch und ist im Wasser langsam.
 
-**Rezept** (Werkbank), im Kreativmodus unter „Kampf“:
-
-| | | |
-|:-:|:-:|:-:|
-| Eisenschwert | Glas | Eisenschwert |
-| Eisenbarren | Redstoneblock | Eisenbarren |
-| Leder | | Leder |
+<img src="../images/recipes/vehicle_battle.svg" alt="Rezept: Kampfauto" width="400">

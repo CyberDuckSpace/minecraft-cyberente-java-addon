@@ -3,7 +3,7 @@
 | Ordner in `src/main/java/de/datenente/cyberente` | Inhalt |
 |---|---|
 | `CyberEnte.java` | Start der Mod, verbindet die Funktionen mit Fabric |
-| `cars/` | Das Auto: Fahren (`CarPhysics`), Schaden (`CarRam`, `RamDamage`), Animationen (`StrikeAnimation`, `WheelAnimation`), Item und Registrierung |
+| `cars/` | Die Autos (`Car`, `BattleCar`, `ColoredCar`, Modelle in `CarModel`): Fahren (`CarPhysics`), Schaden (`CarRam`, `RamDamage`), Animationen (`StrikeAnimation`, `WheelAnimation`), Item und Registrierung |
 | `info/` | Befehl `/cyberentemod` |
 | `welcome/` | Begrüßung |
 

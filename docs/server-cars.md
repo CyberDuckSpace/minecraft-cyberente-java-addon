@@ -4,6 +4,7 @@ Auf dem CyberEnte-Server (Paper) sind Autos Items, die man hinstellt. Mit der Mo
 
 - Die Räder drehen sich mit dem gefahrenen Weg, die Vorderräder lenken in die Kurve.
 - Das Auto nickt etwas beim Gasgeben und Bremsen und neigt sich in Kurven.
+- Boote haben keine Räder, sie neigen sich nur.
 - Die Modelle sind in der Mod. Man sieht sie auch ohne Resource-Pack; mit Pack gelten die Modelle des Packs. Im Inventar
   zeigt nur das Pack das Auto, sonst eine Lore.
 

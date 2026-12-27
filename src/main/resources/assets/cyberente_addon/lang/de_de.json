@@ -3,5 +3,20 @@
   "entity.cyberente_addon.battle_car": "Kampfauto",
   "item.cyberente_addon.battle_car.controls": "WASD: fahren · Leertaste: zubeißen",
   "death.attack.cyberente_addon.battle_car": "%1$s wurde vom Kampfauto gerammt",
-  "death.attack.cyberente_addon.battle_car.player": "%1$s wurde vom Kampfauto von %2$s gerammt"
+  "death.attack.cyberente_addon.battle_car.player": "%1$s wurde vom Kampfauto von %2$s gerammt",
+  "item.cyberente_addon.classic_car": "Klassisches Auto",
+  "entity.cyberente_addon.classic_car": "Klassisches Auto",
+  "item.cyberente_addon.sports_car": "Sportwagen",
+  "entity.cyberente_addon.sports_car": "Sportwagen",
+  "item.cyberente_addon.sedan_car": "Limousine",
+  "entity.cyberente_addon.sedan_car": "Limousine",
+  "item.cyberente_addon.compact_car": "Kleinwagen",
+  "entity.cyberente_addon.compact_car": "Kleinwagen",
+  "item.cyberente_addon.van_car": "Bus",
+  "entity.cyberente_addon.van_car": "Bus",
+  "item.cyberente_addon.rover_car": "Raumauto",
+  "entity.cyberente_addon.rover_car": "Raumauto",
+  "item.cyberente_addon.colored_car": "%1$s (%2$s)",
+  "item.cyberente_addon.colored_car.controls": "WASD: fahren · Farbstoff: umfärben",
+  "itemGroup.cyberente_addon.cars": "CyberEnte-Autos"
 }

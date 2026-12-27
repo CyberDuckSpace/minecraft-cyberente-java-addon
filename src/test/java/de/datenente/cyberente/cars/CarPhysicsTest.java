@@ -32,7 +32,7 @@ class CarPhysicsTest {
 
     private static double drive(double speed, float throttle, boolean inWater) {
         for (int tick = 0; tick < 200; tick++) {
-            speed = CarPhysics.nextSpeed(speed, throttle, inWater);
+            speed = CarPhysics.nextSpeed(speed, throttle, inWater, CarPhysics.MAX_SPEED);
         }
         return speed;
     }
@@ -41,6 +41,12 @@ class CarPhysicsTest {
     void speedHasLimits() {
         assertEquals(CarPhysics.MAX_SPEED, drive(0.0, 1.0F, false));
         assertEquals(-CarPhysics.MAX_REVERSE_SPEED, drive(0.0, -1.0F, false));
+    }
+
+    @Test
+    void everyCarReachesItsOwnTopSpeed() {
+        assertEquals(1.0, CarPhysics.nextSpeed(0.99, 1.0F, false, 1.0));
+        assertTrue(CarPhysics.nextSpeed(0.0, 1.0F, false, 1.0) > CarPhysics.nextSpeed(0.0, 1.0F, false, 0.5));
     }
 
     @Test
@@ -56,8 +62,8 @@ class CarPhysicsTest {
 
     @Test
     void brakesFasterThanItSpeedsUp() {
-        double braked = 0.5 - CarPhysics.nextSpeed(0.5, -1.0F, false);
-        double accelerated = CarPhysics.nextSpeed(0.5, 1.0F, false) - 0.5;
+        double braked = 0.5 - CarPhysics.nextSpeed(0.5, -1.0F, false, CarPhysics.MAX_SPEED);
+        double accelerated = CarPhysics.nextSpeed(0.5, 1.0F, false, CarPhysics.MAX_SPEED) - 0.5;
         assertTrue(braked > accelerated);
     }
 

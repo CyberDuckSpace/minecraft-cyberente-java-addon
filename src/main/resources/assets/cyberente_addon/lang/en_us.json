@@ -3,5 +3,20 @@
   "entity.cyberente_addon.battle_car": "Battle Car",
   "item.cyberente_addon.battle_car.controls": "WASD: drive · Space: bite",
   "death.attack.cyberente_addon.battle_car": "%1$s was rammed by a battle car",
-  "death.attack.cyberente_addon.battle_car.player": "%1$s was rammed by the battle car of %2$s"
+  "death.attack.cyberente_addon.battle_car.player": "%1$s was rammed by the battle car of %2$s",
+  "item.cyberente_addon.classic_car": "Classic Car",
+  "entity.cyberente_addon.classic_car": "Classic Car",
+  "item.cyberente_addon.sports_car": "Sports Car",
+  "entity.cyberente_addon.sports_car": "Sports Car",
+  "item.cyberente_addon.sedan_car": "Sedan",
+  "entity.cyberente_addon.sedan_car": "Sedan",
+  "item.cyberente_addon.compact_car": "Compact Car",
+  "entity.cyberente_addon.compact_car": "Compact Car",
+  "item.cyberente_addon.van_car": "Van",
+  "entity.cyberente_addon.van_car": "Van",
+  "item.cyberente_addon.rover_car": "Rover",
+  "entity.cyberente_addon.rover_car": "Rover",
+  "item.cyberente_addon.colored_car": "%1$s (%2$s)",
+  "item.cyberente_addon.colored_car.controls": "WASD: drive · Dye: change the color",
+  "itemGroup.cyberente_addon.cars": "CyberEnte Cars"
 }

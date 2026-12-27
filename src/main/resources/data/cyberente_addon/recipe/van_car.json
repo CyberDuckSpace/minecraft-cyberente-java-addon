@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XGX",
+    "IRI",
+    "L L"
+  ],
+  "key": {
+    "X": "minecraft:chest",
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone_block",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "cyberente_addon:van_car"
+  }
+}

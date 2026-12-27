@@ -35,18 +35,21 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
-/** Places the car on the clicked block. */
-public class BattleCarItem extends Item {
+/** Places a car on the clicked block. */
+public class CarItem extends Item {
 
-    public BattleCarItem(Properties properties) {
+    private final EntityType<? extends Car> type;
+
+    public CarItem(EntityType<? extends Car> type, Properties properties) {
         super(properties);
+        this.type = type;
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();
-        BattleCar car = CarContent.BATTLE_CAR.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
+        Car car = this.type.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
         if (car == null) {
             return InteractionResult.FAIL;
         }
@@ -59,7 +62,7 @@ public class BattleCarItem extends Item {
             return InteractionResult.FAIL;
         }
         if (level instanceof ServerLevel serverLevel) {
-            EntityType.<BattleCar>createDefaultStackConfig(serverLevel, context.getItemInHand(), player)
+            EntityType.<Car>createDefaultStackConfig(serverLevel, context.getItemInHand(), player)
                     .apply(car);
             serverLevel.addFreshEntity(car);
             serverLevel.gameEvent(player, GameEvent.ENTITY_PLACE, car.position());

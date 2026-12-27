@@ -24,6 +24,7 @@
 package de.datenente.cyberente.client.servercars;
 
 import de.datenente.cyberente.cars.CarContent;
+import de.datenente.cyberente.cars.ColoredCar;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -45,6 +46,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * The cars of the CyberEnte server: item displays with a model of its resource pack. The server moves them, this only
  * turns the wheels and tilts the body. The mod has a copy of the models for players without the resource pack.
+ *
+ * <p>The {@link ColoredCar}s of the mod have the same models and move the same way.
  */
 public final class ServerCars {
 
@@ -64,10 +67,16 @@ public final class ServerCars {
     private static void tick(ClientLevel level) {
         for (Entity entity : level.entitiesForRendering()) {
             if (entity instanceof Display.ItemDisplay display && isCar(display)) {
-                Vec3 place = display.position();
-                display.getAttachedOrCreate(MOTION, CarMotion::new).tick(place.x, place.z, yawOf(display));
+                tick(display, yawOf(display));
+            } else if (entity instanceof ColoredCar) {
+                tick(entity, entity.getYRot());
             }
         }
+    }
+
+    private static void tick(Entity car, float yaw) {
+        Vec3 place = car.position();
+        car.getAttachedOrCreate(MOTION, CarMotion::new).tick(place.x, place.z, yaw);
     }
 
     private static boolean isCar(Display.ItemDisplay display) {
@@ -89,9 +98,7 @@ public final class ServerCars {
 
     /** The motion of a car that stands in the world, null for everything else (inventory, hand, armor stand). */
     static @Nullable CarMotion motionOf(@Nullable ItemOwner owner, ItemDisplayContext context) {
-        return context == ItemDisplayContext.FIXED && owner instanceof Display.ItemDisplay display
-                ? display.getAttached(MOTION)
-                : null;
+        return context == ItemDisplayContext.FIXED && owner instanceof Entity car ? car.getAttached(MOTION) : null;
     }
 
     static float partialTicks(Entity car) {

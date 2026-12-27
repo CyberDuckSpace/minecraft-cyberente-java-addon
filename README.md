@@ -10,8 +10,9 @@
 
 ## 📦 Inhalt
 
-- 🚗 [Kampfauto](docs/battle-car.md), das Mobs rammt und beißt
-- 🛞 [Autos des CyberEnte-Servers](docs/server-cars.md) mit drehenden und lenkenden Rädern
+- 🚗 [Sechs Autos in 12 Farben](docs/cars.md) zum Craften, Fahren und Umfärben
+- 🦷 [Kampfauto](docs/battle-car.md), das Mobs rammt und beißt
+- 🛞 [Autos und Boote des CyberEnte-Servers](docs/server-cars.md), die Autos mit drehenden und lenkenden Rädern
 - 👋 Begrüßung beim Betreten des Servers
 - ℹ️ `/cyberentemod` zeigt die installierte Version
 
@@ -24,6 +25,16 @@
    CyberEnte-Servers reicht sie beim Spieler.
 
 Beim Aktualisieren die alte Datei löschen (`CyberEnte-fabric….jar` oder `CyberEnte-Addon-fabric.jar`). Autos in bestehenden Welten bleiben erhalten.
+
+## 🔨 Rezepte
+
+<img src="images/recipes/vehicle_classic.svg" alt="Rezept: Klassisches Auto" width="400">
+<img src="images/recipes/vehicle_sports.svg" alt="Rezept: Sportwagen" width="400">
+<img src="images/recipes/vehicle_sedan.svg" alt="Rezept: Limousine" width="400">
+<img src="images/recipes/vehicle_compact.svg" alt="Rezept: Kleinwagen" width="400">
+<img src="images/recipes/vehicle_van.svg" alt="Rezept: Bus" width="400">
+<img src="images/recipes/vehicle_rover.svg" alt="Rezept: Raumauto" width="400">
+<img src="images/recipes/vehicle_battle.svg" alt="Rezept: Kampfauto" width="400">
 
 ## 📚 Mehr
 
