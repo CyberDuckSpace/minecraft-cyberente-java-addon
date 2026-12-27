@@ -50,7 +50,10 @@ processResources {
     inputs.properties props
     filteringCharset = 'UTF-8'
     filesMatching('fabric.mod.json') {
-        expand props
+        // Keeps the line breaks in the description
+        expand(props) {
+            escapeBackslash = true
+        }
     }
 }
 

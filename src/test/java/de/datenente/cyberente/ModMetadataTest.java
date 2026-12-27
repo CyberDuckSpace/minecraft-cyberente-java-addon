@@ -52,7 +52,7 @@ class ModMetadataTest {
     @Test
     void descriptionStartsWithTheVersion() {
         assertEquals(VERSION, metadata.get("version").getAsString());
-        assertTrue(metadata.get("description").getAsString().startsWith("v" + VERSION + " – "));
+        assertTrue(metadata.get("description").getAsString().startsWith("v" + VERSION + " für Minecraft "));
     }
 
     @Test

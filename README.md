@@ -10,21 +10,28 @@
 
 ## 📦 Inhalt
 
-- 🚗 [Sechs Autos in 12 Farben](docs/cars.md) zum Craften, Fahren und Umfärben
-- 🦷 [Kampfauto](docs/battle-car.md), das Mobs rammt und beißt
-- 🛞 [Autos und Boote des CyberEnte-Servers](docs/server-cars.md), die Autos mit drehenden und lenkenden Rädern
-- 👋 Begrüßung beim Betreten des Servers
-- ℹ️ `/cyberentemod` zeigt die installierte Version
+| | Überall (Einzelspieler, Fabric-Server) |
+|---|---|
+| 🚗 | [Sechs Autos in 12 Farben](docs/cars.md): craften, fahren, umfärben |
+| 🦷 | [Kampfauto](docs/battle-car.md): rammt Mobs und beißt zu |
+
+| | Auf dem CyberEnte-Server |
+|---|---|
+| 🛞 | [Autos und Boote des Servers](docs/server-cars.md) sehen lebendiger aus: Räder drehen und lenken, alles neigt sich in Kurven |
+| 🔔 | Der Server sagt dir, wenn es eine neue Version der Mod gibt |
+
+`/cyberentemod` zeigt die installierte Version.
 
 ## 📥 Installation
 
-1. Installiere [Fabric](https://fabricmc.net/use/installer/) für Minecraft 26.3 (Java 25) und die
-   [Fabric API](https://modrinth.com/mod/fabric-api).
-2. Lege [`CyberEnte-fabric-<Version>-mc<Minecraft>.jar`](https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest) in den
-   `mods`-Ordner. Auf einem Fabric-Server brauchen der Server und alle Spieler die Mod. Für die Autos des
-   CyberEnte-Servers reicht sie beim Spieler.
+1. [Fabric](https://fabricmc.net/use/installer/) für Minecraft 26.3 installieren (Java 25).
+2. Diese zwei Dateien in den `mods`-Ordner legen:
+   - [Fabric API](https://modrinth.com/mod/fabric-api)
+   - [`CyberEnte-fabric-<Version>-mc<Minecraft>.jar`](https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest)
+3. Beim Aktualisieren die alte `CyberEnte-…fabric….jar` löschen. Autos in deinen Welten bleiben.
 
-Beim Aktualisieren die alte Datei löschen (`CyberEnte-fabric….jar` oder `CyberEnte-Addon-fabric.jar`). Autos in bestehenden Welten bleiben erhalten.
+**Wer braucht die Mod?** Auf dem CyberEnte-Server nur du selbst, und auch das ist freiwillig. Auf einem eigenen Fabric-Server der
+Server und alle Spieler.
 
 ## 🔨 Rezepte
 
