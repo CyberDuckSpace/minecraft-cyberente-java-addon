@@ -17,7 +17,7 @@ nicht in dieser Mod. Für die Bedrock Edition gibt es ein eigenes
 
 ## 📦 Funktionen
 
-- 🚗 Kampfauto, das Mobs rammt
+- 🚗 Kampfauto, das Mobs rammt und beißt
 - 👋 Begrüßt Spieler beim Betreten des Servers
 - ℹ️ `/cyberente` zeigt die installierte Version
 
@@ -31,7 +31,7 @@ nicht in dieser Mod. Für die Bedrock Edition gibt es ein eigenes
 | Rechtsklick auf das Auto | einsteigen (2 Plätze, der erste fährt) |
 | **W / S** | Gas / Bremse und rückwärts |
 | **A / D** | lenken |
-| **Leertaste** | Ramme ausfahren: 5 Herzen Schaden, trifft Mobs bis etwa 2 Blöcke vor dem Auto, einmal pro Sekunde |
+| **Leertaste** | zubeißen: Das Maul reißt auf, schießt vor und schnappt zu. 5 Herzen Schaden, trifft Mobs bis etwa 2 Blöcke vor dem Auto, einmal pro Sekunde |
 | **Schleichen** | aussteigen |
 
 - **Rammen:** Ab 14 km/h verletzt das Auto Mobs, die ihm im Weg stehen. Bei Vollgas (54 km/h) sind es 12 Herzen, das reicht
@@ -85,7 +85,7 @@ Die fertige Mod liegt danach in `build/libs/CyberEnte-fabric.jar`.
 | Ordner in `src/main/java/de/datenente/cyberente` | Inhalt |
 |---|---|
 | `CyberEnte.java` | Start der Mod, verbindet die Funktionen mit Fabric |
-| `cars/` | Das Auto: Fahren (`CarPhysics`), Schaden (`CarRam`, `RamDamage`), Item und Registrierung |
+| `cars/` | Das Auto: Fahren (`CarPhysics`), Schaden (`CarRam`, `RamDamage`), Animationen (`StrikeAnimation`, `WheelAnimation`), Item und Registrierung |
 | `info/` | Befehl `/cyberente` |
 | `welcome/` | Begrüßung |
 

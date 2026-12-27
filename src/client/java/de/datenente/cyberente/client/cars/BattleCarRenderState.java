@@ -31,9 +31,14 @@ public class BattleCarRenderState extends EntityRenderState {
 
     final ItemStackRenderState body = new ItemStackRenderState();
     final ItemStackRenderState ram = new ItemStackRenderState();
+    final ItemStackRenderState upperJaw = new ItemStackRenderState();
+    final ItemStackRenderState lowerJaw = new ItemStackRenderState();
+    final ItemStackRenderState wheel = new ItemStackRenderState();
     float yaw;
     float hurtTime;
     float hurtDirection;
     float damage;
-    float ramExtension;
+    float strikeTime;
+    float wheelRoll;
+    float steeringAngle;
 }

@@ -24,11 +24,13 @@
 package de.datenente.cyberente.test;
 
 import de.datenente.cyberente.cars.BattleCar;
+import de.datenente.cyberente.cars.StrikeAnimation;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -64,11 +66,17 @@ public class BattleCarClientTest implements FabricClientGameTest {
 
             context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
             context.getInput().holdKeyFor(options -> options.keyJump, 2);
-            context.waitTicks(3);
-            check(ramExtension(context) > 0.5F, "space moves the ram out");
+            context.waitFor(client -> StrikeAnimation.reach(strikeTime(client)) == 1.0F);
             context.takeScreenshot("battle-car-strike");
+            context.waitFor(client -> strikeTime(client) == StrikeAnimation.LENGTH_TICKS);
+
+            context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
             context.waitTicks(10);
-            check(ramExtension(context) == 0.0F, "the ram moves back in");
+            context.getInput().holdKeyFor(options -> options.keyJump, 2);
+            context.waitFor(client -> StrikeAnimation.mouth(strikeTime(client)) == 1.0F);
+            context.takeScreenshot("battle-car-mouth-open");
+            context.waitFor(client -> strikeTime(client) == StrikeAnimation.LENGTH_TICKS);
+            context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
 
             server.runCommand("summon minecraft:zombie 0 100 22 {NoAI:1b,PersistenceRequired:1b}");
             context.getInput().holdKeyFor(options -> options.keyUp, 30);
@@ -84,6 +92,8 @@ public class BattleCarClientTest implements FabricClientGameTest {
             context.getInput().holdKeyFor(options -> options.keyLeft, 10);
             context.getInput().releaseKey(options -> options.keyUp);
             check(yawOfCar(server) < yaw, "A turns the car to the left");
+            context.takeScreenshot("battle-car-steering");
+            check(steeringAngle(context) > 0.0F, "the front wheels turn to the left");
 
             context.getInput().holdKeyFor(options -> options.keyShift, 5);
             context.waitTicks(5);
@@ -91,8 +101,13 @@ public class BattleCarClientTest implements FabricClientGameTest {
         }
     }
 
-    private static float ramExtension(ClientGameTestContext context) {
-        return context.computeOnClient(client -> ((BattleCar) client.player.getVehicle()).getRamExtension(0.0F));
+    private static float strikeTime(Minecraft client) {
+        return ((BattleCar) client.player.getVehicle()).getStrikeTime(0.0F);
+    }
+
+    private static float steeringAngle(ClientGameTestContext context) {
+        return context.computeOnClient(
+                client -> ((BattleCar) client.player.getVehicle()).getWheels().steeringAngle(1.0F));
     }
 
     private static float yawOfCar(TestServerContext server) {

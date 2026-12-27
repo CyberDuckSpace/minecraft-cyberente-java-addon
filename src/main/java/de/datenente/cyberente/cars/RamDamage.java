@@ -26,7 +26,7 @@ package de.datenente.cyberente.cars;
 /** How much a mob is hurt by the car. 2 damage = 1 heart. */
 public final class RamDamage {
 
-    /** Damage of the ram that shoots forward. */
+    /** Damage of the bite when the mouth shoots forward. */
     public static final float STRIKE = 10.0F;
 
     private static final double MIN_SPEED = 0.2;
