@@ -28,7 +28,7 @@ import net.minecraft.util.Mth;
 /** How the car speeds up, brakes and steers. Speeds are blocks per tick (0.05 = 1 block per second). */
 public final class CarPhysics {
 
-    /** 54 km/h. */
+    /** Top speed of the battle car, 54 km/h. */
     public static final double MAX_SPEED = 0.75;
 
     public static final double MAX_REVERSE_SPEED = 0.25;
@@ -45,18 +45,19 @@ public final class CarPhysics {
     /**
      * @param speed current speed, negative = backwards
      * @param throttle above 0 = forwards, below 0 = backwards, 0 = let it roll
+     * @param maxSpeed top speed of the car; every car needs the same time to reach it
      */
-    public static double nextSpeed(double speed, float throttle, boolean inWater) {
+    public static double nextSpeed(double speed, float throttle, boolean inWater, double maxSpeed) {
         double next;
         if (throttle == 0.0F) {
             next = Mth.approach((float) speed, 0.0F, (float) ROLLING_RESISTANCE);
         } else {
             boolean brakes = speed * throttle < 0.0;
-            next = speed + Math.signum(throttle) * (brakes ? BRAKING : ACCELERATION);
+            next = speed + Math.signum(throttle) * (brakes ? BRAKING : ACCELERATION * maxSpeed / MAX_SPEED);
         }
         return inWater
                 ? Math.clamp(next, -MAX_WATER_SPEED, MAX_WATER_SPEED)
-                : Math.clamp(next, -MAX_REVERSE_SPEED, MAX_SPEED);
+                : Math.clamp(next, -MAX_REVERSE_SPEED, maxSpeed);
     }
 
     /**

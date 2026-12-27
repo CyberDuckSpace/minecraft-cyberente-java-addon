@@ -39,7 +39,6 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -109,9 +108,7 @@ public class BattleCarRenderer extends EntityRenderer<BattleCar, BattleCarRender
         this.updatePart(state.lowerJaw, this.lowerJaw, car);
         this.updatePart(state.wheel, this.wheel, car);
         state.yaw = car.getYRot(partialTicks);
-        state.hurtTime = car.getHurtTime() - partialTicks;
-        state.hurtDirection = car.getHurtDir();
-        state.damage = Math.max(car.getDamage() - partialTicks, 0.0F);
+        state.wobble = Wobble.of(car, partialTicks);
         state.strikeTime = car.getStrikeTime(partialTicks);
         state.wheelRoll = car.getWheels().roll(partialTicks);
         state.steeringAngle = car.getWheels().steeringAngle(partialTicks);
@@ -126,10 +123,7 @@ public class BattleCarRenderer extends EntityRenderer<BattleCar, BattleCarRender
             BattleCarRenderState state, PoseStack poses, SubmitNodeCollector collector, CameraRenderState camera) {
         poses.pushPose();
         poses.rotateDegrees(Axis.YP, 180.0F - state.yaw);
-        if (state.hurtTime > 0.0F) {
-            float wobble = Mth.sin(state.hurtTime) * state.hurtTime * state.damage / 10.0F * state.hurtDirection;
-            poses.rotateDegrees(Axis.ZP, wobble);
-        }
+        poses.rotateDegrees(Axis.ZP, state.wobble);
         // The middle of an item model is at 0/0/0, the wheels have to stand on the ground.
         poses.translate(0.0F, MODEL_SCALE / 2.0F, 0.0F);
         poses.scale(MODEL_SCALE, MODEL_SCALE, MODEL_SCALE);
