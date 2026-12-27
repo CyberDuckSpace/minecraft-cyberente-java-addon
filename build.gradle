@@ -7,6 +7,24 @@ repositories {
     mavenCentral()
 }
 
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        cyberente {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+// runGameTest: tests on a server, part of "check". runClientGameTest: starts the real game and drives the car.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'cyberente_test'
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${loader_version}"

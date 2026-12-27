@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "IRI",
+    "L L"
+  ],
+  "key": {
+    "S": "minecraft:iron_sword",
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone_block",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "cyberente_addon:battle_car"
+  }
+}

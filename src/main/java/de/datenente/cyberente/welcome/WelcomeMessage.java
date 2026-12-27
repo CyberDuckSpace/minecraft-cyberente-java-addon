@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2025 KeksGauner, CyberEnte
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -29,13 +29,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 
-/** Greets players when they join. */
+/** Greets players when they join a server, not in single player. */
 public class WelcomeMessage implements ServerPlayConnectionEvents.Join {
 
     private static final Component TEXT = Component.literal("Willkommen auf dem Server!");
 
     @Override
     public void onPlayReady(ServerGamePacketListenerImpl handler, PacketSender sender, MinecraftServer server) {
-        handler.player.sendSystemMessage(TEXT);
+        if (server.isDedicatedServer()) handler.player.sendSystemMessage(TEXT);
     }
 }

@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2025 KeksGauner, CyberEnte
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -53,6 +53,18 @@ class ModMetadataTest {
     void descriptionStartsWithTheVersion() {
         assertEquals(VERSION, metadata.get("version").getAsString());
         assertTrue(metadata.get("description").getAsString().startsWith("v" + VERSION + " – "));
+    }
+
+    @Test
+    void languagesHaveTheSameTexts() throws IOException {
+        assertEquals(texts("en_us").keySet(), texts("de_de").keySet());
+    }
+
+    private static JsonObject texts(String language) throws IOException {
+        String path = "/assets/cyberente_addon/lang/" + language + ".json";
+        try (Reader reader = new InputStreamReader(CyberEnte.class.getResourceAsStream(path), StandardCharsets.UTF_8)) {
+            return JsonParser.parseReader(reader).getAsJsonObject();
+        }
     }
 
     @Test

@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "cyberente_addon:item/battle_car_body"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "cyberente_addon:item/battle_car_ram"
+      }
+    ]
+  }
+}

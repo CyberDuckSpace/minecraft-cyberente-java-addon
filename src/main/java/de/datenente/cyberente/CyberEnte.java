@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2025 KeksGauner, CyberEnte
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,6 +23,7 @@
  */
 package de.datenente.cyberente;
 
+import de.datenente.cyberente.cars.CarContent;
 import de.datenente.cyberente.info.InfoCommand;
 import de.datenente.cyberente.welcome.WelcomeMessage;
 import net.fabricmc.api.ModInitializer;
@@ -39,6 +40,8 @@ public class CyberEnte implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        CarContent.register();
+
         ModMetadata metadata =
                 FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow().getMetadata();
 

@@ -2,24 +2,28 @@
   "schemaVersion": 1,
   "id": "cyberente",
   "version": "${version}",
-  "name": "CyberEnte",
-  "description": "v${version} – Fabric-Mod für den privaten CyberEnte-Server.",
+  "name": "CyberEnte Java-Add-on",
+  "description": "v${version} – Fabric-Mod für Minecraft, für den privaten CyberEnte-Server. Mit Kampfauto, das Mobs rammt.",
   "authors": ["CyberEnte", "KeksGauner"],
   "contact": {
     "homepage": "https://cyberduckspace.de",
-    "sources": "https://github.com/keksgauner/minecraft-cyberente-mod",
-    "issues": "https://github.com/keksgauner/minecraft-cyberente-mod/issues"
+    "sources": "https://github.com/keksgauner/minecraft-cyberente-java-addon",
+    "issues": "https://github.com/keksgauner/minecraft-cyberente-java-addon/issues"
   },
   "license": "MIT",
   "icon": "assets/cyberente/icon.png",
-  "environment": "server",
+  "environment": "*",
   "entrypoints": {
-    "main": ["de.datenente.cyberente.CyberEnte"]
+    "main": ["de.datenente.cyberente.CyberEnte"],
+    "client": ["de.datenente.cyberente.client.CyberEnteClient"]
   },
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
     "minecraft": "~${minecraft_version}",
     "java": ">=25"
+  },
+  "breaks": {
+    "cyberente_addon": "*"
   }
 }
