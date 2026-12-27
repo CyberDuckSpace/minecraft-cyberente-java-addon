@@ -10,9 +10,9 @@
 
 ## 📦 Inhalt
 
-- 🚗 [Kampfauto](docs/battle-car.md), das Mobs rammt
+- 🚗 [Kampfauto](docs/battle-car.md), das Mobs rammt und beißt
 - 👋 Begrüßung beim Betreten des Servers
-- ℹ️ `/cyberente` zeigt die installierte Version
+- ℹ️ `/cyberentemod` zeigt die installierte Version
 
 ## 📥 Installation
 

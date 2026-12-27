@@ -3,7 +3,7 @@
   "id": "cyberente",
   "version": "${version}",
   "name": "CyberEnte Java-Addon",
-  "description": "v${version} – CyberEnte Java-Addon – Fabric-Mod für die Java Edition von Minecraft. Für den CyberEnte-Server.",
+  "description": "v${version} – CyberEnte Java-Addon – Fabric-Mod für die Java Edition von Minecraft ${minecraft_version}. Für den CyberEnte-Server.",
   "authors": ["CyberEnte", "KeksGauner"],
   "contact": {
     "homepage": "https://cyberduckspace.de",
