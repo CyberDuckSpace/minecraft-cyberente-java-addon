@@ -5,6 +5,9 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": ["de.datenente.cyberente.test.BattleCarGameTest"],
-    "fabric-client-gametest": ["de.datenente.cyberente.test.BattleCarClientTest"]
+    "fabric-client-gametest": [
+      "de.datenente.cyberente.test.BattleCarClientTest",
+      "de.datenente.cyberente.client.servercars.ServerCarClientTest"
+    ]
   }
 }
