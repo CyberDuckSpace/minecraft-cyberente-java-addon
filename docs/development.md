@@ -1,0 +1,15 @@
+# Entwickeln
+
+| Ordner in `src/main/java/de/datenente/cyberente` | Inhalt |
+|---|---|
+| `CyberEnte.java` | Start der Mod, verbindet die Funktionen mit Fabric |
+| `cars/` | Das Auto: Fahren (`CarPhysics`), Schaden (`CarRam`, `RamDamage`), Item und Registrierung |
+| `info/` | Befehl `/cyberente` |
+| `welcome/` | Begrüßung |
+
+Die Darstellung liegt in `src/client`, die Tests in `src/test` und `src/gametest`.
+
+## 🚀 Neue Version veröffentlichen
+
+`version` in `gradle.properties` erhöhen und nach `master` bringen. GitHub baut die Mod dann selbst, setzt den Tag
+`v<Version>` und erstellt das Release. Versionen mit Zusatz (`1.0-SNAPSHOT`) werden Vorabversionen.
