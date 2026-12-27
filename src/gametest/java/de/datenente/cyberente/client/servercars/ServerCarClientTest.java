@@ -98,12 +98,11 @@ public class ServerCarClientTest implements FabricClientGameTest {
             ItemModel loaded = modelOf(client, id);
             check(loaded instanceof ServerCarModel, id + " has moving parts");
             if (((ServerCarModel) loaded).moving() instanceof MovingPart car) {
-                check(car.parts().wheels().size() == 4, id + " has four wheels");
-                car.parts()
-                        .wheels()
+                check(car.wheels().size() == 4, id + " has four wheels");
+                car.wheels()
                         .forEach(wheel -> check(
-                                wheel.faces().size() == WHEEL_FACES,
-                                id + " has a wheel with " + wheel.faces().size()));
+                                wheel.quads().all().size() == WHEEL_FACES,
+                                id + " has a wheel with " + wheel.quads().all().size()));
             }
         }
         check(!(modelOf(client, "minecraft:paper") instanceof ServerCarModel), "other items stay as they are");
@@ -112,8 +111,8 @@ public class ServerCarClientTest implements FabricClientGameTest {
                 "a car that is built in an unknown way stays as it is");
         check(
                 modelOf(client, "cyberente:car_test_flat") instanceof ServerCarModel(ItemModel still, MovingPart flat)
-                        && flat.parts().wheels().isEmpty()
-                        && !flat.parts().body().isEmpty(),
+                        && flat.wheels().isEmpty()
+                        && !flat.body().isEmpty(),
                 "a car without wheels is all body");
     }
 

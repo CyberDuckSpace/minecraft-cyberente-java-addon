@@ -55,8 +55,8 @@ public final class CarPhysics {
             next = speed + Math.signum(throttle) * (brakes ? BRAKING : ACCELERATION);
         }
         return inWater
-                ? Mth.clamp(next, -MAX_WATER_SPEED, MAX_WATER_SPEED)
-                : Mth.clamp(next, -MAX_REVERSE_SPEED, MAX_SPEED);
+                ? Math.clamp(next, -MAX_WATER_SPEED, MAX_WATER_SPEED)
+                : Math.clamp(next, -MAX_REVERSE_SPEED, MAX_SPEED);
     }
 
     /**
@@ -66,7 +66,7 @@ public final class CarPhysics {
      * @return change of the yaw in degrees
      */
     public static float turn(double speed, float steering) {
-        double strength = Mth.clamp(speed / FULL_STEERING_SPEED, -1.0, 1.0);
+        double strength = Math.clamp(speed / FULL_STEERING_SPEED, -1.0, 1.0);
         return (float) (-Math.signum(steering) * strength * DEGREES_PER_TICK);
     }
 }

@@ -33,6 +33,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
@@ -65,8 +66,8 @@ public class BattleCar extends VehicleEntity {
     private static final double[] EXIT_ANGLES = {-90.0, 90.0, 180.0, 0.0};
     private static final int[] EXIT_HEIGHTS = {0, 1, -1};
     private static final double EXIT_DISTANCE = 1.7;
+    private static final int INTERPOLATION_STEPS = 3;
 
-    private final InterpolationHandler interpolation = new InterpolationHandler(this, 3);
     private final CarRam ram = new CarRam(this);
     private final WheelAnimation wheels = new WheelAnimation();
     private double speed;
@@ -85,7 +86,7 @@ public class BattleCar extends VehicleEntity {
     public void tick() {
         this.tickDamage();
         super.tick();
-        this.interpolation.interpolate();
+        this.getInterpolation().interpolate();
         this.turn = 0.0F;
         if (this.isLocalInstanceAuthoritative()) {
             this.drive();
@@ -128,8 +129,8 @@ public class BattleCar extends VehicleEntity {
     }
 
     @Override
-    public InterpolationHandler getInterpolation() {
-        return this.interpolation;
+    protected InterpolationHandler createInterpolationHandler() {
+        return LinearInterpolationHandler.create(this, INTERPOLATION_STEPS);
     }
 
     // endregion
@@ -261,7 +262,7 @@ public class BattleCar extends VehicleEntity {
     private void limitHeadTurn(Entity passenger) {
         passenger.setYBodyRot(this.getYRot());
         float angle = Mth.wrapDegrees(passenger.getYRot() - this.getYRot());
-        float correction = Mth.clamp(angle, -MAX_HEAD_TURN, MAX_HEAD_TURN) - angle;
+        float correction = Math.clamp(angle, -MAX_HEAD_TURN, MAX_HEAD_TURN) - angle;
         passenger.yRotO += correction;
         passenger.setYRot(passenger.getYRot() + correction);
         passenger.setYHeadRot(passenger.getYRot());

@@ -125,10 +125,10 @@ public class BattleCarRenderer extends EntityRenderer<BattleCar, BattleCarRender
     public void submit(
             BattleCarRenderState state, PoseStack poses, SubmitNodeCollector collector, CameraRenderState camera) {
         poses.pushPose();
-        poses.mulPose(Axis.YP.rotationDegrees(180.0F - state.yaw));
+        poses.rotateDegrees(Axis.YP, 180.0F - state.yaw);
         if (state.hurtTime > 0.0F) {
             float wobble = Mth.sin(state.hurtTime) * state.hurtTime * state.damage / 10.0F * state.hurtDirection;
-            poses.mulPose(Axis.ZP.rotationDegrees(wobble));
+            poses.rotateDegrees(Axis.ZP, wobble);
         }
         // The middle of an item model is at 0/0/0, the wheels have to stand on the ground.
         poses.translate(0.0F, MODEL_SCALE / 2.0F, 0.0F);
@@ -155,8 +155,8 @@ public class BattleCarRenderer extends EntityRenderer<BattleCar, BattleCarRender
             SubmitNodeCollector collector) {
         poses.pushPose();
         poses.translate(position.x, position.y, position.z);
-        poses.mulPose(Axis.YP.rotationDegrees(steeringAngle));
-        poses.mulPose(Axis.XP.rotationDegrees(-state.wheelRoll));
+        poses.rotateDegrees(Axis.YP, steeringAngle);
+        poses.rotateDegrees(Axis.XP, -state.wheelRoll);
         submitPart(state.wheel, state, poses, collector);
         poses.popPose();
     }
@@ -177,7 +177,7 @@ public class BattleCarRenderer extends EntityRenderer<BattleCar, BattleCarRender
     /** Above 0 = the front goes up. */
     private static void rotateAround(Vector3f pivot, float degrees, PoseStack poses) {
         poses.translate(pivot.x, pivot.y, pivot.z);
-        poses.mulPose(Axis.XP.rotationDegrees(degrees));
+        poses.rotateDegrees(Axis.XP, degrees);
         poses.translate(-pivot.x, -pivot.y, -pivot.z);
     }
 
@@ -187,7 +187,7 @@ public class BattleCarRenderer extends EntityRenderer<BattleCar, BattleCarRender
     }
 
     @Override
-    protected AABB getBoundingBoxForCulling(BattleCar car) {
-        return super.getBoundingBoxForCulling(car).inflate(OVERHANG);
+    protected AABB getBoundingBoxForCulling(BattleCar car, float partialTicks) {
+        return super.getBoundingBoxForCulling(car, partialTicks).inflate(OVERHANG);
     }
 }

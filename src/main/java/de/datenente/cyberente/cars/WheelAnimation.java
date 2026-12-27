@@ -58,7 +58,7 @@ public class WheelAnimation {
             return 0.0F;
         }
         float fullTurn = CarPhysics.turn(distance, 1.0F);
-        return Mth.clamp(yawChange / fullTurn, -1.0F, 1.0F);
+        return Math.clamp(yawChange / fullTurn, -1.0F, 1.0F);
     }
 
     /** Degrees, going up when the car drives forward. */
@@ -73,6 +73,6 @@ public class WheelAnimation {
 
     private static float rollOf(double distance) {
         float degrees = (float) Math.toDegrees(distance / RADIUS);
-        return Mth.clamp(degrees, -MAX_ROLL_PER_TICK, MAX_ROLL_PER_TICK);
+        return Math.clamp(degrees, -MAX_ROLL_PER_TICK, MAX_ROLL_PER_TICK);
     }
 }
