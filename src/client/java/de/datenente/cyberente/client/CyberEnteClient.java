@@ -27,6 +27,7 @@ import de.datenente.cyberente.cars.CarContent;
 import de.datenente.cyberente.cars.CarModel;
 import de.datenente.cyberente.client.cars.BattleCarRenderer;
 import de.datenente.cyberente.client.cars.ColoredCarRenderer;
+import de.datenente.cyberente.client.info.VersionPayload;
 import de.datenente.cyberente.client.servercars.ServerCars;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -41,5 +42,6 @@ public class CyberEnteClient implements ClientModInitializer {
             EntityRenderers.register(CarContent.entityOf(model), ColoredCarRenderer::new);
         }
         ServerCars.register();
+        VersionPayload.register();
     }
 }
