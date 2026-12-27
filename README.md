@@ -19,11 +19,11 @@
 
 1. Installiere [Fabric](https://fabricmc.net/use/installer/) für Minecraft 26.3 (Java 25) und die
    [Fabric API](https://modrinth.com/mod/fabric-api).
-2. Lege [`CyberEnte-fabric.jar`](https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest) in den
+2. Lege [`CyberEnte-fabric-<Version>-mc<Minecraft>.jar`](https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest) in den
    `mods`-Ordner. Auf einem Fabric-Server brauchen der Server und alle Spieler die Mod. Für die Autos des
    CyberEnte-Servers reicht sie beim Spieler.
 
-Eine alte `CyberEnte-Addon-fabric.jar` vorher entfernen. Autos in bestehenden Welten bleiben erhalten.
+Beim Aktualisieren die alte Datei löschen (`CyberEnte-fabric….jar` oder `CyberEnte-Addon-fabric.jar`). Autos in bestehenden Welten bleiben erhalten.
 
 ## 📚 Mehr
 
@@ -35,7 +35,7 @@ Eine alte `CyberEnte-Addon-fabric.jar` vorher entfernen. Autos in bestehenden We
 Mit JDK 25:
 
 ```bash
-./gradlew build        # build/libs/CyberEnte-fabric.jar, mit Tests auf einem Testserver
+./gradlew build        # build/libs/CyberEnte-fabric-*.jar, mit Tests auf einem Testserver
 ./gradlew runServer    # Testserver zum Ausprobieren
 ./gradlew runClient    # das Spiel mit der Mod
 ```

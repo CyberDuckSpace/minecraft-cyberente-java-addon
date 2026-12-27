@@ -60,7 +60,7 @@ test {
 }
 
 jar {
-    archiveFileName = 'CyberEnte-fabric.jar'
+    archiveFileName = "CyberEnte-fabric-${version}-mc${minecraft_version}.jar"
     from 'LICENSE'
 }
 
