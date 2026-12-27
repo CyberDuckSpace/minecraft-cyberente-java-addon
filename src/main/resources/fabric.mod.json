@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "cyberente",
   "version": "${version}",
-  "name": "CyberEnte Java-Add-on",
+  "name": "CyberEnte Java-Addon",
   "description": "v${version} – Fabric-Mod für Minecraft, für den privaten CyberEnte-Server. Mit Kampfauto, das Mobs rammt.",
   "authors": ["CyberEnte", "KeksGauner"],
   "contact": {
