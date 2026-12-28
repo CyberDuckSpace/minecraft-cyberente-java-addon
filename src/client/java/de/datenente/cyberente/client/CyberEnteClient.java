@@ -29,7 +29,11 @@ import de.datenente.cyberente.client.cars.BattleCarRenderer;
 import de.datenente.cyberente.client.cars.ColoredCarRenderer;
 import de.datenente.cyberente.client.info.VersionPayload;
 import de.datenente.cyberente.client.servercars.ServerCars;
+import de.datenente.cyberente.client.serveritems.ServerItems;
+import de.datenente.cyberente.info.ModOnServer;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
 /** Client part of the mod: how the content looks. */
@@ -41,7 +45,10 @@ public class CyberEnteClient implements ClientModInitializer {
         for (CarModel model : CarModel.values()) {
             EntityRenderers.register(CarContent.entityOf(model), ColoredCarRenderer::new);
         }
+        CarContent.showItemsIf(() ->
+                Minecraft.getInstance().hasSingleplayerServer() || ClientPlayNetworking.canSend(ModOnServer.TYPE));
         ServerCars.register();
+        ServerItems.register();
         VersionPayload.register();
     }
 }
