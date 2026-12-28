@@ -7,7 +7,8 @@
 | `info/` | Befehl `/cyberentemod` |
 | `welcome/` | Begrüßung |
 
-Die Darstellung liegt in `src/client`, dort auch die [Autos des Servers](server-cars.md) (`servercars/`), die Tests in `src/test` und `src/gametest`.
+Die Darstellung liegt in `src/client`, dort auch die [Autos](server-cars.md) (`servercars/`) und [Raumschiffe](server-ships.md)
+(`serverships/`) des Servers, ihre weichere Bewegung (`seats/`) und die Lichter (`lights/`), die Tests in `src/test` und `src/gametest`.
 
 ## 🚀 Neue Version veröffentlichen
 
