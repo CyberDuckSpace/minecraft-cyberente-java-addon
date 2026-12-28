@@ -12,7 +12,8 @@ selbst läuft (Kanal `cyberente_addon:mod`): Andere Server trennen sonst die Ver
 Code: `src/client/java/de/datenente/cyberente/client/serveritems`
 
 1. **Melden:** Die Mod registriert den Kanal `cyberente:items`.
-2. **Liste:** Der Server schickt darüber einmal alle Items, deren Funktion an ist: Anzahl, dann je Item Länge und
+2. **Liste:** Der Server schickt darüber alle Items, deren Funktion an ist, und noch einmal, sobald sein Resource Pack geladen ist, denn dann
+   sehen manche anders aus (Raumanzug): Anzahl, dann je Item Länge und
    komprimiertes NBT (`ServerItemsPayload`).
 3. **Zeigen:** `ServerItems` füllt damit den Reiter. Ein Item, das die Mod nicht lesen kann, fehlt und steht im Log.
 
