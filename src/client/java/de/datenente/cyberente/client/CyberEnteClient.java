@@ -28,6 +28,7 @@ import de.datenente.cyberente.cars.CarModel;
 import de.datenente.cyberente.client.cars.BattleCarRenderer;
 import de.datenente.cyberente.client.cars.ColoredCarRenderer;
 import de.datenente.cyberente.client.info.VersionPayload;
+import de.datenente.cyberente.client.seats.SmoothSeats;
 import de.datenente.cyberente.client.servercars.ServerCars;
 import de.datenente.cyberente.client.serveritems.ServerItems;
 import de.datenente.cyberente.info.ModOnServer;
@@ -47,6 +48,8 @@ public class CyberEnteClient implements ClientModInitializer {
         }
         CarContent.showItemsIf(() ->
                 Minecraft.getInstance().hasSingleplayerServer() || ClientPlayNetworking.canSend(ModOnServer.TYPE));
+        // First: the wheels and the fire look at the places it gives the vehicles
+        new SmoothSeats(ServerCars::isCar).register();
         ServerCars.register();
         ServerItems.register();
         VersionPayload.register();

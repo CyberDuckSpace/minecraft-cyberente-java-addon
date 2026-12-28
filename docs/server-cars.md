@@ -32,6 +32,14 @@ Code: `src/client/java/de/datenente/cyberente/client/servercars`
 Das Maul des Kampfautos zeichnet die Mod genau so, wie es das Pack für die Zahl im Item vorgibt. Kennt die Mod den Aufbau
 eines Modells nicht, bleibt das Auto so, wie das Pack es zeigt.
 
+## Weichere Bewegung
+
+Code: `src/client/java/de/datenente/cyberente/client/seats`
+
+Der Server schickt den Platz eines Fahrzeugs nur alle drei Ticks, und die Pakete kommen mal früher, mal später. `SeatPath` gleicht das
+aus: eigene Uhr, kurz weiterfahren, wenn ein Paket fehlt, Ecken abrunden. Das gilt für das unsichtbare Schwein, auf dem Fahrzeug
+und Fahrer sitzen, und für die Sitze daneben. Das Bild hängt dadurch etwa einen Tick mehr zurück. An den Server geht nichts davon.
+
 ## Modelle auffrischen
 
 Nach Änderungen an den Autos im Resource-Pack:
