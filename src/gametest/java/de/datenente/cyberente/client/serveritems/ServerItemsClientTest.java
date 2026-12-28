@@ -56,8 +56,10 @@ public class ServerItemsClientTest implements FabricClientGameTest {
                 ServerItems.show(payload, client.level);
                 check(ServerItems.items().size() == 1, "only the good item: " + ServerItems.items());
                 check(tab().shouldDisplay() && tab().getDisplayItems().size() == 1, "the tab has the item");
-                client.gui.setScreen(
-                        new CreativeModeInventoryScreen(client.player, client.level.enabledFeatures(), false));
+                CreativeModeInventoryScreen screen =
+                        new CreativeModeInventoryScreen(client.player, client.level.enabledFeatures(), false);
+                client.gui.setScreen(screen);
+                check(screen.setSelectedTab(tab()), "the tab can be opened");
             });
             context.waitTicks(10);
             context.takeScreenshot("server-items");

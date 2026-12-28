@@ -36,6 +36,7 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
@@ -77,8 +78,11 @@ public final class ServerItems {
         ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> items = List.of());
     }
 
+    /** The duck of CyberEnte; the item below it is never seen. */
     private static ItemStack icon() {
-        return items.isEmpty() ? new ItemStack(Items.NETHER_STAR) : items.getFirst();
+        ItemStack icon = new ItemStack(Items.PAPER);
+        icon.set(DataComponents.ITEM_MODEL, CarContent.id("server_tab"));
+        return icon;
     }
 
     static List<ItemStack> items() {
