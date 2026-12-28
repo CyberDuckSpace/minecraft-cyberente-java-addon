@@ -11,7 +11,9 @@
     "fabric-client-gametest": [
       "de.datenente.cyberente.test.BattleCarClientTest",
       "de.datenente.cyberente.test.ColoredCarClientTest",
-      "de.datenente.cyberente.client.servercars.ServerCarClientTest"
+      "de.datenente.cyberente.test.ItemsOnServersClientTest",
+      "de.datenente.cyberente.client.servercars.ServerCarClientTest",
+      "de.datenente.cyberente.client.serveritems.ServerItemsClientTest"
     ]
   }
 }

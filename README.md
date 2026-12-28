@@ -18,6 +18,7 @@
 | | Auf dem CyberEnte-Server |
 |---|---|
 | 🛞 | [Autos und Boote des Servers](docs/server-cars.md) sehen lebendiger aus: Räder drehen und lenken, alles neigt sich in Kurven |
+| 🎒 | Kreativinventar auf dem CyberEnte-Server: Der Reiter „CyberEnte-Server“ zeigt UFO, Fahrzeuge und alle anderen Items des Servers ([mehr](docs/server-items.md)) |
 | 🔔 | Der Server sagt dir, wenn es eine neue Version der Mod gibt |
 
 `/cyberentemod` zeigt die installierte Version.
@@ -33,19 +34,9 @@
 **Wer braucht die Mod?** Auf dem CyberEnte-Server nur du selbst, und auch das ist freiwillig. Auf einem eigenen Fabric-Server der
 Server und alle Spieler.
 
-## 🔨 Rezepte
-
-<img src="images/recipes/vehicle_classic.svg" alt="Rezept: Klassisches Auto" width="400">
-<img src="images/recipes/vehicle_sports.svg" alt="Rezept: Sportwagen" width="400">
-<img src="images/recipes/vehicle_sedan.svg" alt="Rezept: Limousine" width="400">
-<img src="images/recipes/vehicle_compact.svg" alt="Rezept: Kleinwagen" width="400">
-<img src="images/recipes/vehicle_van.svg" alt="Rezept: Bus" width="400">
-<img src="images/recipes/vehicle_rover.svg" alt="Rezept: Raumauto" width="400">
-<img src="images/recipes/vehicle_battle.svg" alt="Rezept: Kampfauto" width="400">
-
 ## 📚 Mehr
 
-[Entwickeln](docs/development.md) ·
+[Rezepte](docs/recipes.md) · [Entwickeln](docs/development.md) ·
 [Bedrock-Addon](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon) · [Wie alles zusammenhängt](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/architecture.md)
 
 ## 🧪 Selbst bauen
