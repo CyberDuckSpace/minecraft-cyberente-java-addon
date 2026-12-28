@@ -17,7 +17,7 @@
 
 | | Auf dem CyberEnte-Server |
 |---|---|
-| 🛞 | [Autos und Boote des Servers](docs/server-cars.md) sehen lebendiger aus: Räder drehen und lenken, alles neigt sich in Kurven |
+| 🛞 | [Autos und Boote des Servers](docs/server-cars.md) sehen lebendiger aus: Räder und Lenkrad drehen sich, Scheinwerfer, Bremslichter und Auspuffwolken |
 | 🎒 | Kreativinventar auf dem CyberEnte-Server: Der Reiter „CyberEnte-Server“ zeigt UFO, Fahrzeuge und alle anderen Items des Servers ([mehr](docs/server-items.md)) |
 | 🔔 | Der Server sagt dir, wenn es eine neue Version der Mod gibt |
 

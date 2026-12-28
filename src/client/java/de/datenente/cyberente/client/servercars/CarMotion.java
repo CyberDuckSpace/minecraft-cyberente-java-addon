@@ -109,6 +109,11 @@ class CarMotion {
         return (float) Math.clamp(degrees, -max, max);
     }
 
+    /** Blocks driven in the last tick, negative = backwards. */
+    double way() {
+        return this.distance;
+    }
+
     /** The turn of a wheel in radians, going up when the car drives forward. */
     float wheelAngle(float radius, float partialTicks) {
         double rolled = Mth.lerp(partialTicks, this.last.rolled, this.now.rolled);

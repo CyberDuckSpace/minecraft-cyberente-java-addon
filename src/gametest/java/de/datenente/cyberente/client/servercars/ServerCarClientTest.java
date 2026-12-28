@@ -45,6 +45,7 @@ public class ServerCarClientTest implements FabricClientGameTest {
 
     private static final List<String> MODELS =
             List.of("", "sports_", "sedan_", "compact_", "van_", "rover_", "battle_");
+    private static final List<String> BOATS = List.of("speedboat", "motorboat", "fishingboat");
     private static final int WHEEL_FACES = 31;
     /** The display is one block above the ground, the model hangs below it. */
     private static final int HEIGHT = 101;
@@ -84,8 +85,9 @@ public class ServerCarClientTest implements FabricClientGameTest {
             driveLeft(context, server);
             context.takeScreenshot("server-car-steering");
             context.runOnClient(client -> {
-                CarMotion motion = ServerCars.motionOf(car(client), ItemDisplayContext.FIXED);
-                check(motion != null, "the display is a car");
+                ServerCar car = ServerCars.carOf(car(client), ItemDisplayContext.FIXED);
+                check(car != null, "the display is a car");
+                CarMotion motion = car.motion();
                 check(motion.steering(1.0F) > 10.0F, "the front wheels turn to the left: " + motion.steering(1.0F));
                 check(motion.wheelAngle(0.25F, 1.0F) != 0.0F, "the wheels roll");
             });
@@ -97,30 +99,46 @@ public class ServerCarClientTest implements FabricClientGameTest {
             String id = "cyberente:car_" + model + "red";
             ItemModel loaded = modelOf(client, id);
             check(loaded instanceof ServerCarModel, id + " has moving parts");
+            check(
+                    ((ServerCarModel) loaded).exhausts().isEmpty() == model.equals("rover_"),
+                    id + " has a pipe, only the rover is electric");
             if (((ServerCarModel) loaded).moving() instanceof MovingPart car) {
                 check(car.wheels().size() == 4, id + " has four wheels");
+                checkDetails(id, car);
                 car.wheels()
                         .forEach(wheel -> check(
                                 wheel.quads().all().size() == WHEEL_FACES,
                                 id + " has a wheel with " + wheel.quads().all().size()));
             }
         }
+        for (String boat : BOATS) {
+            String id = "cyberente:car_" + boat + "_red";
+            check(modelOf(client, id) instanceof ServerCarModel, id + " has moving parts");
+            checkDetails(id, (MovingPart) ((ServerCarModel) modelOf(client, id)).moving());
+        }
         check(!(modelOf(client, "minecraft:paper") instanceof ServerCarModel), "other items stay as they are");
         check(
                 !(modelOf(client, "cyberente:car_test_unknown") instanceof ServerCarModel),
                 "a car that is built in an unknown way stays as it is");
         check(
-                modelOf(client, "cyberente:car_test_flat") instanceof ServerCarModel(ItemModel still, MovingPart flat)
+                modelOf(client, "cyberente:car_test_flat")
+                                instanceof ServerCarModel(ItemModel still, MovingPart flat, var exhausts)
                         && flat.wheels().isEmpty()
                         && !flat.body().isEmpty(),
                 "a car without wheels is all body");
+    }
+
+    private static void checkDetails(String id, MovingPart car) {
+        check(car.steeringWheel().isPresent(), id + " has a steering wheel");
+        check(!car.lamps().front().isEmpty(), id + " has headlights");
+        check(!car.lamps().back().isEmpty(), id + " has brake lights");
     }
 
     private static ItemModel modelOf(Minecraft client, String id) {
         return client.getModelManager().getItemModel(Identifier.parse(id));
     }
 
-    /** On a car in the world the body and every wheel are drawn on their own, the battle car also has a mouth. */
+    /** On a car in the world body, wheels and steering wheel are drawn on their own, the battle car also has a mouth. */
     private static void checkLayers(Minecraft client) {
         int cars = 0;
         for (Entity entity : client.level.entitiesForRendering()) {
@@ -129,7 +147,7 @@ public class ServerCarClientTest implements FabricClientGameTest {
             boolean battle = item.get(DataComponents.ITEM_MODEL).getPath().startsWith("car_battle");
             LayerCounter layers = new LayerCounter();
             client.getItemModelResolver().updateForNonLiving(layers, item, ItemDisplayContext.FIXED, display);
-            check(layers.count == (battle ? 6 : 5), item + " has " + layers.count + " layers");
+            check(layers.count == (battle ? 7 : 6), item + " has " + layers.count + " layers");
             cars++;
         }
         check(cars == MODELS.size(), "all cars are there: " + cars);
