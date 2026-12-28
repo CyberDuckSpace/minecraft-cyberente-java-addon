@@ -26,6 +26,7 @@ package de.datenente.cyberente.cars;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -88,7 +89,15 @@ public final class CarContent {
         }
     }
 
+    /** Whether the server knows the items: without the mod it kicks a player who takes one. */
+    private static volatile BooleanSupplier serverKnowsItems = () -> true;
+
     private CarContent() {}
+
+    /** The creative inventory asks this when it is opened for the first time on a server. */
+    public static void showItemsIf(BooleanSupplier known) {
+        serverKnowsItems = known;
+    }
 
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(NAMESPACE, path);
@@ -110,8 +119,9 @@ public final class CarContent {
 
     /** Loads this class, which registers entities and items, and adds the items to the creative menu. */
     public static void register() {
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
-                .register(output -> output.accept(BATTLE_CAR_ITEM));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> {
+            if (serverKnowsItems.getAsBoolean()) output.accept(BATTLE_CAR_ITEM);
+        });
         Registry.register(
                 BuiltInRegistries.CREATIVE_MODE_TAB,
                 id("cars"),
@@ -119,6 +129,7 @@ public final class CarContent {
                         .title(Component.translatable("itemGroup.cyberente_addon.cars"))
                         .icon(() -> coloredItem(CarModel.SPORTS, CarModel.DEFAULT_COLOR))
                         .displayItems((parameters, output) -> {
+                            if (!serverKnowsItems.getAsBoolean()) return;
                             output.accept(BATTLE_CAR_ITEM);
                             for (CarModel model : CarModel.values()) {
                                 CarModel.COLORS.forEach(color -> output.accept(coloredItem(model, color)));

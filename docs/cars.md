@@ -2,7 +2,8 @@
 
 ![Sechs Autos nebeneinander](../images/cars.png)
 
-Sieben Autos: sechs in je 12 Farben und das [Kampfauto](battle-car.md). Im Kreativmodus stehen alle unter „CyberEnte-Autos“.
+Sieben Autos: sechs in je 12 Farben und das [Kampfauto](battle-car.md). Im Kreativmodus stehen alle unter „CyberEnte-Autos“, aber
+nur, wenn der Server die Mod auch hat.
 
 | Auto | Höchstgeschwindigkeit | Plätze |
 |---|---|---|
@@ -18,4 +19,4 @@ Sieben Autos: sechs in je 12 Farben und das [Kampfauto](battle-car.md). Im Kreat
 - **Fahren:** **W / S** Gas und Bremse, **A / D** lenken, **Schleichen** aussteigen.
 - **Umfärben:** Rechtsklick mit einem Farbstoff auf das Auto. Neue Autos sind rot.
 - **Abbauen:** mit ein paar Schlägen, das Auto fällt als Item heraus und behält seine Farbe.
-- Die Rezepte stehen in der [README](../README.md#-rezepte).
+- Die Rezepte stehen [hier](recipes.md).

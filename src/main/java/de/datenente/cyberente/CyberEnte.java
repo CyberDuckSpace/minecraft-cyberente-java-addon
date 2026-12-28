@@ -25,6 +25,7 @@ package de.datenente.cyberente;
 
 import de.datenente.cyberente.cars.CarContent;
 import de.datenente.cyberente.info.InfoCommand;
+import de.datenente.cyberente.info.ModOnServer;
 import de.datenente.cyberente.welcome.WelcomeMessage;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -41,6 +42,7 @@ public class CyberEnte implements ModInitializer {
     @Override
     public void onInitialize() {
         CarContent.register();
+        ModOnServer.register();
 
         ModMetadata metadata =
                 FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow().getMetadata();
