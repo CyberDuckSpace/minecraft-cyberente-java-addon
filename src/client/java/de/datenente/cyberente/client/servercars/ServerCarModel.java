@@ -27,6 +27,7 @@ import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.CompositeModel;
@@ -38,6 +39,7 @@ import net.minecraft.client.renderer.item.RangeSelectItemModel;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
@@ -45,8 +47,9 @@ import org.slf4j.Logger;
  * The item model of a server car: with moving parts on a car in the world, as the resource pack made it everywhere else.
  *
  * @param moving the same model made of {@link MovingPart}s
+ * @param exhausts where the pipes end, in blocks from the middle of the model, +Z is the front
  */
-record ServerCarModel(ItemModel still, ItemModel moving) implements ItemModel {
+record ServerCarModel(ItemModel still, ItemModel moving, List<Vector3fc> exhausts) implements ItemModel {
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
@@ -59,7 +62,7 @@ record ServerCarModel(ItemModel still, ItemModel moving) implements ItemModel {
             @Nullable ClientLevel level,
             @Nullable ItemOwner owner,
             int seed) {
-        ItemModel model = ServerCars.motionOf(owner, context) == null ? this.still : this.moving;
+        ItemModel model = ServerCars.carOf(owner, context) == null ? this.still : this.moving;
         model.update(output, item, resolver, context, level, owner, seed);
     }
 
@@ -67,33 +70,35 @@ record ServerCarModel(ItemModel still, ItemModel moving) implements ItemModel {
     static ItemModel replace(ItemModel model, ModelModifier.AfterBakeItem.Context context) {
         if (!CarNames.isCar(context.itemId())) return model;
         try {
-            return movable(context.sourceModel())
+            List<Vector3fc> exhausts = new ArrayList<>();
+            return movable(context.sourceModel(), part -> exhausts.addAll(part.exhausts()))
                     .map(moving -> moving.bake(context.bakingContext(), context.transformation()))
-                    .<ItemModel>map(moving -> new ServerCarModel(model, moving))
+                    .<ItemModel>map(moving -> new ServerCarModel(model, moving, List.copyOf(exhausts)))
                     .orElse(model);
         } catch (RuntimeException problem) {
-            LOGGER.warn("The wheels of {} will not turn", context.itemId(), problem);
+            LOGGER.warn("The wheels of {} will not turn, it has no lights", context.itemId(), problem);
             return model;
         }
     }
 
     /** The same model made of moving parts; empty if there is something in it that this mod does not know. */
-    private static Optional<ItemModel.Unbaked> movable(ItemModel.Unbaked model) {
+    private static Optional<ItemModel.Unbaked> movable(ItemModel.Unbaked model, Consumer<MovingPart> baked) {
         return switch (model) {
             case CuboidItemModelWrapper.Unbaked part
-            when part.tints().isEmpty() -> Optional.of(new MovingPart.Unbaked(part));
+            when part.tints().isEmpty() -> Optional.of(new MovingPart.Unbaked(part, baked));
             case CompositeModel.Unbaked composite ->
-                movable(composite.models())
+                movable(composite.models(), baked)
                         .map(models -> new CompositeModel.Unbaked(models, composite.transformation()));
-            case RangeSelectItemModel.Unbaked range -> movable(range);
+            case RangeSelectItemModel.Unbaked range -> movable(range, baked);
             default -> Optional.empty();
         };
     }
 
-    private static Optional<List<ItemModel.Unbaked>> movable(List<ItemModel.Unbaked> models) {
+    private static Optional<List<ItemModel.Unbaked>> movable(
+            List<ItemModel.Unbaked> models, Consumer<MovingPart> baked) {
         List<ItemModel.Unbaked> moving = new ArrayList<>();
         for (ItemModel.Unbaked model : models) {
-            Optional<ItemModel.Unbaked> part = movable(model);
+            Optional<ItemModel.Unbaked> part = movable(model, baked);
             if (part.isEmpty()) return Optional.empty();
             moving.add(part.get());
         }
@@ -101,11 +106,11 @@ record ServerCarModel(ItemModel still, ItemModel moving) implements ItemModel {
     }
 
     /** The mouth of the battle car: which model is shown depends on a number in the item. */
-    private static Optional<ItemModel.Unbaked> movable(RangeSelectItemModel.Unbaked range) {
+    private static Optional<ItemModel.Unbaked> movable(RangeSelectItemModel.Unbaked range, Consumer<MovingPart> baked) {
         List<ItemModel.Unbaked> models = new ArrayList<>();
         range.entries().forEach(entry -> models.add(entry.model()));
         range.fallback().ifPresent(models::add);
-        return movable(models).map(moving -> {
+        return movable(models, baked).map(moving -> {
             List<RangeSelectItemModel.Entry> entries = new ArrayList<>();
             for (RangeSelectItemModel.Entry entry : range.entries()) {
                 entries.add(new RangeSelectItemModel.Entry(entry.threshold(), moving.get(entries.size())));

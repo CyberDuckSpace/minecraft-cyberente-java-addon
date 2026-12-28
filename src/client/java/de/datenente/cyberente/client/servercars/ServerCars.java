@@ -25,6 +25,8 @@ package de.datenente.cyberente.client.servercars;
 
 import de.datenente.cyberente.cars.CarContent;
 import de.datenente.cyberente.cars.ColoredCar;
+import de.datenente.cyberente.client.displays.Displays;
+import java.util.List;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -33,27 +35,29 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
+import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The cars of the CyberEnte server: item displays with a model of its resource pack. The server moves them, this only
- * turns the wheels and tilts the body. The mod has a copy of the models for players without the resource pack.
+ * The cars and boats of the CyberEnte server: item displays with a model of its resource pack. The server moves them,
+ * this turns the wheels, tilts the body and switches the lights. The mod has a copy of the models for players without
+ * the resource pack.
  *
- * <p>The {@link ColoredCar}s of the mod have the same models and move the same way.
+ * <p>The {@link ColoredCar}s of the mod have the same models and look the same way.
  */
 public final class ServerCars {
 
+    /** The renderers draw the middle of a model this high above the ground (blocks). */
+    static final float MODEL_LIFT = 1.0F;
+
     /** Lives on the display of the car, so it is gone together with it. */
-    private static final AttachmentType<CarMotion> MOTION =
-            AttachmentRegistry.create(CarContent.id("server_car_motion"));
+    private static final AttachmentType<ServerCar> CAR = AttachmentRegistry.create(CarContent.id("server_car"));
 
     private ServerCars() {}
 
@@ -64,45 +68,45 @@ public final class ServerCars {
         ClientTickEvents.END_LEVEL_TICK.register(ServerCars::tick);
     }
 
+    /** Whether this is the display of a car or boat of the server. */
+    public static boolean isCar(Entity entity) {
+        Identifier model = Displays.itemModelOf(entity);
+        return model != null && CarNames.isCar(model);
+    }
+
     private static void tick(ClientLevel level) {
         for (Entity entity : level.entitiesForRendering()) {
-            if (entity instanceof Display.ItemDisplay display && isCar(display)) {
-                tick(display, yawOf(display));
-            } else if (entity instanceof ColoredCar) {
-                tick(entity, entity.getYRot());
+            if (entity instanceof ColoredCar car) {
+                tick(level, car, car.getYRot(), car.getModel().look(car.getColor()));
+            } else if (entity instanceof Display display && isCar(display)) {
+                tick(level, display, Displays.yawOf(display), Displays.itemModelOf(display));
             }
         }
     }
 
-    private static void tick(Entity car, float yaw) {
-        Vec3 place = car.position();
-        car.getAttachedOrCreate(MOTION, CarMotion::new).tick(place.x, place.z, yaw);
+    private static void tick(ClientLevel level, Entity entity, float yaw, Identifier look) {
+        Vec3 place = entity.position();
+        ServerCar car = entity.getAttachedOrCreate(CAR, ServerCar::new);
+        boolean driven = Displays.isDriven(entity);
+        car.tick(place.x, place.z, yaw, level.getMaxLocalRawBrightness(entity.blockPosition()), driven);
+        if (driven) {
+            CarExhaust.tick(
+                    entity,
+                    exhaustsOf(look),
+                    yaw,
+                    car.motion().way(),
+                    car.lights().acceleration());
+        }
     }
 
-    private static boolean isCar(Display.ItemDisplay display) {
-        Display.ItemDisplay.ItemRenderState item = display.itemRenderState();
-        if (item == null || display.renderState() == null) return false;
-        Identifier model = item.itemStack().get(DataComponents.ITEM_MODEL);
-        return model != null && CarNames.isCar(model);
+    private static List<Vector3fc> exhaustsOf(Identifier look) {
+        return Minecraft.getInstance().getModelManager().getItemModel(look) instanceof ServerCarModel model
+                ? model.exhausts()
+                : List.of();
     }
 
-    /** The server turns the car with the transformation, the entity itself keeps its direction. */
-    private static float yawOf(Display.ItemDisplay display) {
-        Vector3f front = display.renderState()
-                .transformation()
-                .get(1.0F)
-                .leftRotation()
-                .transform(new Vector3f(0.0F, 0.0F, 1.0F));
-        return display.getYRot() + (float) Math.toDegrees(Math.atan2(-front.x, front.z));
-    }
-
-    /** The motion of a car that stands in the world, null for everything else (inventory, hand, armor stand). */
-    static @Nullable CarMotion motionOf(@Nullable ItemOwner owner, ItemDisplayContext context) {
-        return context == ItemDisplayContext.FIXED && owner instanceof Entity car ? car.getAttached(MOTION) : null;
-    }
-
-    static float partialTicks(Entity car) {
-        boolean moves = !car.level().tickRateManager().isEntityFrozen(car);
-        return Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(moves);
+    /** The state of a car that stands in the world, null for everything else (inventory, hand, armor stand). */
+    static @Nullable ServerCar carOf(@Nullable ItemOwner owner, ItemDisplayContext context) {
+        return context == ItemDisplayContext.FIXED && owner instanceof Entity car ? car.getAttached(CAR) : null;
     }
 }

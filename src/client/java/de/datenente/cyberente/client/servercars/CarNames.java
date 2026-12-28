@@ -33,7 +33,8 @@ final class CarNames {
     static final Identifier CHANNEL = Identifier.fromNamespaceAndPath(NAMESPACE, "cars");
 
     private static final String MODEL_PREFIX = "car_";
-    private static final String TIRE_TEXTURE = "item/car/tire";
+    private static final String TEXTURE_PREFIX = "item/car/";
+    private static final String TIRE = "tire";
 
     private CarNames() {}
 
@@ -43,6 +44,16 @@ final class CarNames {
     }
 
     static boolean isTire(Identifier texture) {
-        return texture.getNamespace().equals(NAMESPACE) && texture.getPath().equals(TIRE_TEXTURE);
+        return isPart(texture, TIRE);
+    }
+
+    static CarDetails.Role roleOf(Identifier texture) {
+        if (isPart(texture, "headlight")) return CarDetails.Role.HEADLIGHT;
+        if (isPart(texture, "taillight")) return CarDetails.Role.TAILLIGHT;
+        return isPart(texture, "black") ? CarDetails.Role.BLACK : CarDetails.Role.OTHER;
+    }
+
+    private static boolean isPart(Identifier texture, String part) {
+        return texture.getNamespace().equals(NAMESPACE) && texture.getPath().equals(TEXTURE_PREFIX + part);
     }
 }
