@@ -90,6 +90,12 @@ final class EntryButton extends AbstractButton {
         return this.font.width(this.entry.label()) + textLeft() + PADDING;
     }
 
+    /** What a button in the list needs, with picture and sign. */
+    static int rowWidth(Entry entry, Font font) {
+        int sign = entry.chosen() || entry.locked() ? SIGN + PADDING / 2 : 0;
+        return ICON + PADDING + 2 + font.width(entry.label()) + sign + PADDING;
+    }
+
     /** For a tab that only has room for its picture. */
     static int smallWidth() {
         return ICON + 2 * PADDING;

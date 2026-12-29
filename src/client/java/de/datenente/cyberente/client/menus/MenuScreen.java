@@ -197,8 +197,13 @@ final class MenuScreen extends Screen {
         }
         boolean hasTabs = !this.menu.tabs().isEmpty();
         boolean isSteady = this.menu.pages() > 1 || this.menu.search() != null;
-        Parts parts =
-                new Parts(hasTabs, this.menu.search() != null, this.menu.exit() != null, this.menu.columns(), isSteady);
+        Parts parts = new Parts(
+                hasTabs,
+                this.menu.search() != null,
+                this.menu.exit() != null,
+                this.menu.columns(),
+                longestButton(),
+                isSteady);
         MenuContent content = new MenuContent(this.menu, this.values, this.font, this::clickLink);
         this.layout = MenuLayout.of(this.width, this.height, parts, content::height);
         this.body = new MenuBody(this.layout.body());
@@ -208,6 +213,13 @@ final class MenuScreen extends Screen {
         addTabs();
         addRenderableWidget(this.body);
         addFooter();
+    }
+
+    private int longestButton() {
+        return this.menu.buttons().stream()
+                .mapToInt(entry -> EntryButton.rowWidth(entry, this.font))
+                .max()
+                .orElse(0);
     }
 
     /** With a mouse nothing has the focus at first, except a text to type. */

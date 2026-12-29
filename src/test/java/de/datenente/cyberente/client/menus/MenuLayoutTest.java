@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
 
 class MenuLayoutTest {
 
-    private static final Parts EVERYTHING = new Parts(true, true, true, 2, true);
+    private static final Parts EVERYTHING = new Parts(true, true, true, 2, 500, true);
 
     /** From a small window up to a large screen without any scale. */
     @Test
@@ -62,7 +62,7 @@ class MenuLayoutTest {
 
     @Test
     void theWindowIsAsHighAsItsContent() {
-        Parts list = new Parts(false, false, true, 1, false);
+        Parts list = new Parts(false, false, true, 1, 0, false);
         int small =
                 MenuLayout.of(640, 360, list, (inner, columns) -> 50).window().height();
         assertEquals(
@@ -74,7 +74,7 @@ class MenuLayoutTest {
 
     @Test
     void aListWithPagesDoesNotJump() {
-        Parts pages = new Parts(false, false, true, 1, true);
+        Parts pages = new Parts(false, false, true, 1, 0, true);
         assertEquals(
                 MenuLayout.of(640, 360, pages, (inner, columns) -> 140).window(),
                 MenuLayout.of(640, 360, pages, (inner, columns) -> 20).window());
@@ -88,8 +88,21 @@ class MenuLayoutTest {
                 1, MenuLayout.of(214, 240, EVERYTHING, (inner, columns) -> 0).columns());
         assertEquals(
                 1,
-                MenuLayout.of(640, 240, new Parts(false, false, true, 1, false), (inner, columns) -> 0)
+                MenuLayout.of(640, 240, new Parts(false, false, true, 1, 0, false), (inner, columns) -> 0)
                         .columns());
+    }
+
+    @Test
+    void longTextsMakeTheWindowWider() {
+        assertEquals(340, widthFor(640, 100));
+        assertEquals(26 + 2 * 180, widthFor(640, 180));
+        assertEquals(440, widthFor(640, 900));
+        assertEquals(320 - 12, widthFor(320, 180));
+    }
+
+    private static int widthFor(int screen, int button) {
+        Parts parts = new Parts(false, false, true, 2, button, false);
+        return MenuLayout.of(screen, 360, parts, (inner, columns) -> 0).window().width();
     }
 
     @Test

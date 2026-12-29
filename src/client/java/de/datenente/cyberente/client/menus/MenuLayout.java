@@ -48,6 +48,9 @@ record MenuLayout(Box window, Box title, Box tabs, Box search, Box body, Box foo
     private static final int ONE_COLUMN = 264;
     private static final int TWO_COLUMNS = 340;
 
+    /** For long texts on the buttons, as long as the screen has room. */
+    private static final int MAX_TWO_COLUMNS = 440;
+
     /** Narrower buttons have no room for their text. */
     private static final int MIN_BUTTON = 114;
 
@@ -82,13 +85,14 @@ record MenuLayout(Box window, Box title, Box tabs, Box search, Box body, Box foo
     }
 
     /**
+     * @param buttonWidth of the button with the longest text
      * @param steady the body keeps its height if there is less in it
      */
-    record Parts(boolean tabs, boolean search, boolean footer, int columns, boolean steady) {}
+    record Parts(boolean tabs, boolean search, boolean footer, int columns, int buttonWidth, boolean steady) {}
 
     /** @param content the height of what is in the body, for its width and the number of columns */
     static MenuLayout of(int screenWidth, int screenHeight, Parts parts, IntBinaryOperator content) {
-        int width = Math.min(screenWidth - 2 * MARGIN, parts.columns() > 1 ? TWO_COLUMNS : ONE_COLUMN);
+        int width = Math.min(screenWidth - 2 * MARGIN, parts.columns() > 1 ? twoColumns(parts) : ONE_COLUMN);
         int inner = width - 2 * PADDING;
         int columns = parts.columns() > 1 && (inner - GAP) / 2 >= MIN_BUTTON ? 2 : 1;
 
@@ -111,6 +115,10 @@ record MenuLayout(Box window, Box title, Box tabs, Box search, Box body, Box foo
         Box bodyBox = new Box(left, searchBox.bottom(), inner, body);
         Box footerBox = new Box(left, bodyBox.bottom() + (footer == 0 ? 0 : BOTTOM / 2), inner, footer);
         return new MenuLayout(window, titleBox, tabBox, searchBox, bodyBox, footerBox, columns);
+    }
+
+    private static int twoColumns(Parts parts) {
+        return Math.clamp(2 * parts.buttonWidth() + GAP + 2 * PADDING, TWO_COLUMNS, MAX_TWO_COLUMNS);
     }
 
     /**
