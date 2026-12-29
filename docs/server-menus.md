@@ -15,6 +15,14 @@ Chat wählen; `/settings menu mod` stellt das Fenster wieder ein. Ohne die Mod u
 Ein Schloss heißt: geht gerade nicht. Warum, steht beim Drüberfahren. Der Sprachausgabe des Spiels sagt das Fenster Titel, Texte und
 Zustand der Knöpfe.
 
+## Inventare
+
+Auch Inventare mit echten Items sehen so aus: Verkaufen, Lager, Stationskiste, Frachtbox, Verladekiste, Laderaum, Anzugbank, Rucksack und Menüs als „Inventar“.
+Nur das Aussehen ist anders, Klicken, Umschalt-Klick, Ziehen und Zifferntasten gehen wie bei einer Truhe. Andere Truhen bleiben, wie sie sind.
+
+Der Server markiert den Titel (`insertion` = `cyberente:window/1`, in Core `OwnWindow`). `MenuScreensMixin` fragt `ServerWindows`, bevor das Spiel die Truhe
+öffnet, `WindowScreen` zeichnet sie. Eine Marke mit anderer Version bleibt eine normale Truhe.
+
 ## So funktioniert es
 
 Code: `src/client/java/de/datenente/cyberente/client/menus`

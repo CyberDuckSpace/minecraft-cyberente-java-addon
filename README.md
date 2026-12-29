@@ -20,7 +20,7 @@
 | 🛞 | [Autos und Boote des Servers](docs/server-cars.md) sehen lebendiger aus: Räder und Lenkrad drehen sich, Scheinwerfer, Bremslichter und Auspuffwolken, weichere Bewegung |
 | 🛸 | [UFO und Raumschiffe](docs/server-ships.md) leuchten und haben Triebwerksfeuer, auch ohne Resource-Pack mit eigenem Modell |
 | 🎒 | Kreativinventar auf dem CyberEnte-Server: Der Reiter „CyberEnte-Server“ zeigt UFO, Fahrzeuge und alle anderen Items des Servers ([mehr](docs/server-items.md)) |
-| 🖥️ | [Menüs des Servers](docs/server-menus.md) öffnen sich in einem eigenen Fenster im Stil eines Raumschiffs, mit Suche, Reitern und Tastatur |
+| 🖥️ | [Menüs des Servers](docs/server-menus.md) öffnen sich in einem eigenen Fenster im Stil eines Raumschiffs, mit Suche, Reitern und Tastatur; auch Lager, Verkauf und andere Inventare sehen so aus |
 | 🔔 | Der Server sagt dir, wenn es eine neue Version der Mod gibt |
 
 `/cyberentemod` zeigt die installierte Version.

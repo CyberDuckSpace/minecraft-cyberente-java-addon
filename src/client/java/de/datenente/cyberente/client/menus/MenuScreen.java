@@ -67,9 +67,7 @@ final class MenuScreen extends Screen {
      */
     private static final int CLOSING_TICKS = 6;
 
-    private static final int LOGO = 16;
     private static final int TEXT_GAP = 6;
-    private static final int LINE_HEIGHT = 9;
     private static final int SMALL_KEY = 20;
     private static final int MIN_KEY = 90;
 
@@ -457,25 +455,8 @@ final class MenuScreen extends Screen {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractBackground(graphics, mouseX, mouseY, a);
         Look.window(graphics, this.layout.window());
-        Box title = this.layout.title();
-        int middle = title.y() + title.height() / 2 + 1;
-        graphics.item(this.logo, title.x(), middle - LOGO / 2);
-        int left = title.x() + LOGO + TEXT_GAP;
-        int right = title.right() - (hasSignal() ? 50 : 4);
-        Component text = Component.empty().withColor(Look.TEXT).append(this.menu.title());
-        int end = Math.min(right, left + this.font.width(text));
-        graphics.textRenderer(GuiGraphicsExtractor.HoveredTextEffects.NONE)
-                .acceptScrollingWithDefaultCenter(
-                        text, left, end, middle - LINE_HEIGHT / 2 - 1, middle + LINE_HEIGHT / 2 + 1);
-        if (hasSignal()) Look.signal(graphics, title.right() - 4, middle);
-        graphics.fill(title.x(), title.bottom() - 3, title.right(), title.bottom() - 2, Look.LINE);
+        Look.title(graphics, this.font, this.logo, this.menu.title(), this.layout.title());
         if (this.menu.pages() > 1) drawPage(graphics);
-    }
-
-    /** A long title takes its place. */
-    private boolean hasSignal() {
-        return LOGO + TEXT_GAP + this.font.width(this.menu.title()) + 56
-                < this.layout.title().width();
     }
 
     private void drawPage(GuiGraphicsExtractor graphics) {
