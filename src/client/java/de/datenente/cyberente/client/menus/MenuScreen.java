@@ -61,6 +61,12 @@ final class MenuScreen extends Screen {
     /** Without an answer of the server the buttons work again after this time. */
     private static final int MAX_WAIT_TICKS = 100;
 
+    /**
+     * How long the window stays after the server ended a menu because of a click. Many of the next menus need the
+     * database first and come a moment later; without this time the world would flash up in between.
+     */
+    private static final int CLOSING_TICKS = 6;
+
     private static final int LOGO = 16;
     private static final int TEXT_GAP = 6;
     private static final int LINE_HEIGHT = 9;
@@ -84,7 +90,20 @@ final class MenuScreen extends Screen {
     /** Counts up while the server has not answered a click; 0 if there is none. */
     private int waiting;
 
+    /** The server knows that this menu is over. */
     private boolean closedByServer;
+
+    /** Counts down to the end of the window, after {@link #closedByServer}. */
+    private int closing;
+
+    /** This window is gone, also for the server. A dialog above it would bring it back. */
+    private boolean over;
+
+    /** The game sets this window again after it ran the command of a link. */
+    private boolean clickingLink;
+
+    /** The player closed everything; the page still had to tell the server. */
+    private boolean leaving;
 
     /** @param server gets the answers ({@link MenuAnswer}) */
     MenuScreen(ServerMenu menu, Consumer<String> server) {
@@ -101,6 +120,12 @@ final class MenuScreen extends Screen {
     // region Next menu
     /** Another menu, or this one again after a click. */
     void show(ServerMenu next) {
+        if (this.leaving) {
+            this.closedByServer = false;
+            this.menu = next;
+            this.minecraft.gui.setScreen(null);
+            return;
+        }
         ServerMenu before = this.menu;
         boolean same = next.continues(before);
         boolean samePage = same && next.page() == before.page() && this.searched.equals(searchedIn(next));
@@ -111,6 +136,7 @@ final class MenuScreen extends Screen {
         fillIn(next, same ? before : null);
         this.menu = next;
         this.waiting = 0;
+        this.closedByServer = false;
         rebuildWidgets();
         if (samePage) this.body.setScrollAmount(scrolled);
         if (same && searching && this.searchField != null) focus(this.searchField);
@@ -165,6 +191,10 @@ final class MenuScreen extends Screen {
     // region Content
     @Override
     protected void init() {
+        if (this.over) {
+            this.minecraft.gui.setScreen(null);
+            return;
+        }
         boolean hasTabs = !this.menu.tabs().isEmpty();
         boolean isSteady = this.menu.pages() > 1 || this.menu.search() != null;
         Parts parts =
@@ -183,6 +213,7 @@ final class MenuScreen extends Screen {
     /** With a mouse nothing has the focus at first, except a text to type. */
     @Override
     protected void setInitialFocus() {
+        if (this.over) return;
         this.body.children().stream()
                 .filter(MenuInputs.Field.class::isInstance)
                 .findFirst()
@@ -283,51 +314,68 @@ final class MenuScreen extends Screen {
         else send(entry, this.values);
     }
 
+    /** There is nothing to click until the next menu comes. */
+    private boolean isBusy() {
+        return this.waiting > 0 || this.closedByServer;
+    }
+
     private void send(Entry entry, Map<String, Object> filled) {
-        if (this.waiting > 0) return;
+        if (isBusy()) return;
         this.waiting = 1;
         this.server.accept(MenuAnswer.click(this.menu.number(), entry.number(), filled));
     }
 
     private void search(String text) {
         Search search = this.menu.search();
-        if (search == null || this.waiting > 0) return;
+        if (search == null || isBusy()) return;
         this.searched = text;
         send(search.start(), Map.of(search.field().key(), text));
     }
 
     /** Links in texts do what they do in the chat. The question before a website ends the menu. */
     private void clickLink(ClickEvent event) {
+        this.clickingLink = true;
         defaultHandleGameClickEvent(event, this.minecraft, event instanceof ClickEvent.OpenUrl ? null : this);
+        this.clickingLink = false;
+        if (this.minecraft.gui.screen() != this) removed();
     }
 
     /** Escape: one menu back. If the server does not answer, a second time closes the window. */
     @Override
     public void onClose() {
         Entry exit = this.menu.onEscape();
-        if (exit == null || exit.locked() || this.waiting > 0) this.minecraft.gui.setScreen(null);
+        if (exit == null || exit.locked() || isBusy()) this.minecraft.gui.setScreen(null);
         else press(exit);
     }
 
-    /** All at once. */
+    /** All at once. Closing a page is a click, but the menu that follows does not open any more. */
     private void leave() {
-        if (this.menu.isPage()) onClose();
+        this.leaving = this.menu.isPage() && !isBusy();
+        if (this.leaving) onClose();
         else this.minecraft.gui.setScreen(null);
     }
 
+    /** At once, but after a click the next menu may still come. */
     void closeByServer() {
         this.closedByServer = true;
-        this.minecraft.gui.setScreen(null);
+        this.closing = CLOSING_TICKS;
+        if (this.waiting == 0) this.minecraft.gui.setScreen(null);
     }
 
     /** Also if another window takes its place. */
     @Override
     public void removed() {
+        if (this.over || this.clickingLink) return;
+        this.over = true;
         if (!this.closedByServer) this.server.accept(MenuAnswer.closed(this.menu.number()));
     }
 
     @Override
     public void tick() {
+        if (this.closedByServer) {
+            if (--this.closing <= 0) this.minecraft.gui.setScreen(null);
+            return;
+        }
         if (this.waiting > 0 && ++this.waiting > MAX_WAIT_TICKS) this.waiting = 0;
     }
     // endregion

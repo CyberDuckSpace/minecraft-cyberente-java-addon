@@ -41,6 +41,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.dialog.DialogScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
 
@@ -70,6 +71,9 @@ public class ServerMenusClientTest implements FabricClientGameTest {
                 context.waitTicks(5);
             };
             clicksInAList(context, server);
+            staysUntilTheNextMenu(context, server);
+            staysAwayAfterADialog(context, server, world);
+            keepsTheWindowAfterALink(context, server);
             fillsInAPage(context, server);
             usesTheKeys(context, server);
             fitsEveryScreen(context, server);
@@ -128,6 +132,13 @@ public class ServerMenusClientTest implements FabricClientGameTest {
             buttons.add(button);
         }
         menu.add("buttons", buttons);
+        return menu;
+    }
+
+    /** Only a text and the way back. */
+    private JsonObject page() {
+        JsonObject menu = example("open-page");
+        menu.add("inputs", new JsonArray());
         return menu;
     }
 
@@ -238,9 +249,81 @@ public class ServerMenusClientTest implements FabricClientGameTest {
         clicked(answer(1, "click"), 1);
         server.accept("{\"type\":\"close\",\"menu\":1}");
         check(screen(context) == window, "closed by an old message");
-        server.accept("{\"type\":\"close\",\"menu\":" + this.number + "}");
-        context.runOnClient(client -> check(client.gui.screen() == null, "closed: " + client.gui.screen()));
+        server.accept(close());
+        context.waitTicks(5);
+        isClosed(context);
         check(this.answers.isEmpty(), "the server knows it: " + this.answers);
+    }
+
+    /** As in the shop: the server ends the menu, asks the database and then sends the next one. */
+    private void staysUntilTheNextMenu(ClientGameTestContext context, Consumer<String> server) {
+        server.accept(example("open-list").toString());
+        MenuScreen window = screen(context);
+        click(context, "Verkaufen");
+        answer(1, "click");
+        server.accept(close());
+        server.accept(example("open-list").toString());
+        check(screen(context) == window, "another window");
+        context.waitTicks(10);
+        check(screen(context) == window, "the new menu stays");
+        this.answers.clear();
+        // Nobody clicked, for example because the player died
+        server.accept(close());
+        isClosed(context);
+        check(this.answers.isEmpty(), "the server knows it: " + this.answers);
+    }
+
+    /** A dialog of the game shows what was there before it; the server has forgotten that menu. */
+    private void staysAwayAfterADialog(
+            ClientGameTestContext context, Consumer<String> server, TestSingleplayerContext world) {
+        server.accept(example("open-list").toString());
+        world.getServer().runCommand("dialog show @a {type:\"minecraft:notice\",title:\"Dialog\"}");
+        context.waitForScreen(DialogScreen.class);
+        context.waitTicks(5);
+        answer(1, "closed");
+        press(context, InputConstants.KEY_ESCAPE);
+        isClosed(context);
+        check(this.answers.isEmpty(), "told twice: " + this.answers);
+    }
+
+    private void keepsTheWindowAfterALink(ClientGameTestContext context, Consumer<String> server) {
+        JsonObject menu = example("open-list");
+        JsonObject command = new JsonObject();
+        command.addProperty("action", "run_command");
+        command.addProperty("command", "/help");
+        JsonObject link = text("Alle Befehle");
+        link.add("click_event", command);
+        JsonArray texts = new JsonArray();
+        texts.add(link);
+        menu.add("texts", texts);
+        server.accept(menu.toString());
+        MenuScreen window = screen(context);
+        double[] place = context.computeOnClient(client -> {
+            MenuBody body = (MenuBody) window.children().stream()
+                    .filter(MenuBody.class::isInstance)
+                    .findFirst()
+                    .orElseThrow();
+            double scale = client.getWindow().getGuiScale();
+            return new double[] {(body.getX() + 10) * scale, (body.getY() + 5) * scale};
+        });
+        context.getInput().setCursorPos(place[0], place[1]);
+        context.waitTicks(2);
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTicks(5);
+        check(screen(context) == window, "the window stays");
+        click(context, "Verkaufen");
+        clicked(answer(1, "click"), 1);
+        context.runOnClient(client -> client.gui.setScreen(null));
+        context.waitTicks(5);
+        this.answers.clear();
+    }
+
+    private String close() {
+        return "{\"type\":\"close\",\"menu\":" + this.number + "}";
+    }
+
+    private static void isClosed(ClientGameTestContext context) {
+        context.runOnClient(client -> check(client.gui.screen() == null, "closed: " + client.gui.screen()));
     }
 
     private void fillsInAPage(ClientGameTestContext context, Consumer<String> server) {
@@ -292,7 +375,15 @@ public class ServerMenusClientTest implements FabricClientGameTest {
         server.accept(longList().toString());
         press(context, InputConstants.KEY_E);
         answer(1, "closed");
-        context.runOnClient(client -> check(client.gui.screen() == null, "closed: " + client.gui.screen()));
+        isClosed(context);
+
+        // A page tells the server, what follows does not open
+        server.accept(page().toString());
+        press(context, InputConstants.KEY_E);
+        clicked(answer(1, "click"), 0);
+        server.accept(longList().toString());
+        answer(1, "closed");
+        isClosed(context);
     }
 
     /** All scales on a usual window, then a small one. */

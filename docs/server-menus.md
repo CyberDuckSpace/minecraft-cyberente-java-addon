@@ -22,6 +22,7 @@ Code: `src/client/java/de/datenente/cyberente/client/menus`
 1. **Melden:** Die Mod registriert den Kanal `cyberente:menu/1`. Die Zahl ist die Version: Kennt der Server sie nicht, zeigt er Formulare.
 2. **Menü:** Der Server schickt es als JSON (UTF-8, ohne Länge davor). `MenuReader` liest es, `ServerMenus` zeigt es in `MenuScreen`. Ein
    offenes Fenster bleibt stehen und bekommt nur neuen Inhalt; ist es dasselbe Menü, bleiben Scrollen, Auswahl und Eingaben.
+   Beendet der Server ein Menü nach einem Klick, wartet das Fenster noch 6 Ticks auf das nächste: Viele Menüs fragen erst die Datenbank.
 3. **Antwort** über `cyberente:menu_answer/1`: nur die Nummern von Menü und Knopf und die Eingaben. Was ein Knopf tut, weiß nur der Server.
 
 | Nachricht | Von | Inhalt |
