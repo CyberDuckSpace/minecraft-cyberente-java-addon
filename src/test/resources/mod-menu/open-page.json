@@ -1,0 +1,24 @@
+{
+  "type": "open",
+  "menu": 8,
+  "kind": "page",
+  "title": {"text": "Neues Zuhause"},
+  "texts": [],
+  "inputs": [
+    {"key": "name", "label": {"text": "Name"}, "type": "text", "initial": "Basis", "max": 16},
+    {
+      "key": "size",
+      "label": {"text": "Größe"},
+      "type": "choice",
+      "initial": "big",
+      "options": [{"id": "small", "label": {"text": "Klein"}}, {"id": "big", "label": {"text": "Groß"}}]
+    },
+    {"key": "amount", "label": {"text": "Anzahl"}, "type": "range", "initial": 8.0, "min": 1.0, "max": 64.0, "step": 0.5}
+  ],
+  "tabs": [],
+  "buttons": [],
+  "columns": 1,
+  "page": 1,
+  "pages": 1,
+  "exit": {"button": 0, "label": {"text": "Speichern"}, "icon": {"item": "minecraft:lime_dye"}}
+}

@@ -19,5 +19,8 @@
   "item.cyberente_addon.colored_car": "%1$s (%2$s)",
   "item.cyberente_addon.colored_car.controls": "WASD: drive · Dye: change the color",
   "itemGroup.cyberente_addon.cars": "CyberEnte Cars",
-  "itemGroup.cyberente_addon.server": "CyberEnte Server"
+  "itemGroup.cyberente_addon.server": "CyberEnte Server",
+  "cyberente_addon.menu.style": "Window of the mod",
+  "cyberente_addon.menu.chosen": "%s, selected",
+  "cyberente_addon.menu.locked": "%s, not possible now"
 }
