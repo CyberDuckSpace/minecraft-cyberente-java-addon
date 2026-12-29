@@ -29,6 +29,7 @@ import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -38,12 +39,17 @@ import net.fabricmc.fabric.api.client.gametest.v1.TestInput;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.dialog.DialogScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 
 /** A server that talks like CyberEnte Core: its menus open in the window, and it hears what the player does. */
 @SuppressWarnings("UnstableApiUsage")
@@ -79,9 +85,36 @@ public class ServerMenusClientTest implements FabricClientGameTest {
             fitsEveryScreen(context, server);
             givesUpOnBrokenMenus(context, server);
             context.runOnClient(client -> client.gui.setScreen(null));
+            namesAboveTheHeadAreThoseOfTheTabList(context);
         } finally {
             context.getInput().resizeWindow(USUAL_WIDTH, USUAL_HEIGHT);
             context.restoreDefaultGameOptions();
+        }
+    }
+
+    /** As the renderer hands it on: the own name is never drawn. */
+    private static void namesAboveTheHeadAreThoseOfTheTabList(ClientGameTestContext context) {
+        context.runOnClient(client -> {
+            Component plain = nameTag(client);
+            Component rainbow = Component.empty()
+                    .append(Component.literal("La").withColor(0xFF5555))
+                    .append(Component.literal("ra").withColor(0x5555FF));
+            PlayerInfo info = client.getConnection().getPlayerInfo(client.player.getUUID());
+            info.setTabListDisplayName(rainbow);
+            if (!rainbow.equals(nameTag(client))) throw new AssertionError("not the name of the tab list");
+            info.setTabListDisplayName(null);
+            if (!plain.equals(nameTag(client))) throw new AssertionError("not the usual name again");
+        });
+    }
+
+    private static Component nameTag(Minecraft client) {
+        try {
+            Method method = EntityRenderer.class.getDeclaredMethod("getNameTag", Entity.class);
+            method.setAccessible(true);
+            return (Component)
+                    method.invoke(client.getEntityRenderDispatcher().getRenderer(client.player), client.player);
+        } catch (ReflectiveOperationException exception) {
+            throw new AssertionError(exception);
         }
     }
 

@@ -3,6 +3,7 @@
   "package": "de.datenente.cyberente.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "EntityRendererMixin",
     "MenuScreensMixin"
   ],
   "injectors": {
