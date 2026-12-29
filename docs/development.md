@@ -8,7 +8,8 @@
 | `welcome/` | Begrüßung |
 
 Die Darstellung liegt in `src/client`, dort auch die [Autos](server-cars.md) (`servercars/`) und [Raumschiffe](server-ships.md)
-(`serverships/`) des Servers, ihre weichere Bewegung (`seats/`) und die Lichter (`lights/`), die Tests in `src/test` und `src/gametest`.
+(`serverships/`) des Servers, ihre weichere Bewegung (`seats/`) und die Lichter (`lights/`),
+dazu die [Menüs](server-menus.md) (`menus/`) und [Items](server-items.md) (`serveritems/`) des Servers, die Tests in `src/test` und `src/gametest`.
 
 ## 🚀 Neue Version veröffentlichen
 
