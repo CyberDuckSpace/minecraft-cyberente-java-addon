@@ -15,6 +15,7 @@
       "de.datenente.cyberente.client.servercars.ServerCarClientTest",
       "de.datenente.cyberente.client.serveritems.ServerItemsClientTest",
       "de.datenente.cyberente.client.menus.ServerMenusClientTest",
+      "de.datenente.cyberente.client.menus.ServerWindowsClientTest",
       "de.datenente.cyberente.client.servercars.CarLightsClientTest",
       "de.datenente.cyberente.client.serverships.ServerShipClientTest"
     ]

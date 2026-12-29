@@ -59,8 +59,11 @@ class CarMotion {
     private float yaw;
     private double distance;
 
-    /** @param yaw where the car looks, like the yaw of an entity */
-    void tick(double x, double z, float yaw) {
+    /**
+     * @param yaw where the car looks, like the yaw of an entity
+     * @param tilts whether the body moves on its wheels
+     */
+    void tick(double x, double z, float yaw, boolean tilts) {
         double wayX = x - this.x;
         double wayZ = z - this.z;
         double turn = Math.toRadians(Mth.wrapDegrees(yaw - this.yaw));
@@ -76,8 +79,8 @@ class CarMotion {
             return;
         }
         double driven = distanceAlong(yaw, wayX, wayZ);
-        float pitch = tilt((driven - this.distance) * PITCH_PER_ACCELERATION, MAX_PITCH);
-        float lean = tilt(driven * turn * LEAN_PER_ACCELERATION, MAX_LEAN);
+        float pitch = tilts ? tilt((driven - this.distance) * PITCH_PER_ACCELERATION, MAX_PITCH) : 0.0F;
+        float lean = tilts ? tilt(driven * turn * LEAN_PER_ACCELERATION, MAX_LEAN) : 0.0F;
         this.distance = driven;
         this.last = this.now;
         this.now = new Pose(

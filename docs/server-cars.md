@@ -29,7 +29,9 @@ Code: `src/client/java/de/datenente/cyberente/client/servercars`
 5. **Lichter und Auspuff** (`CarLights`, `CarExhaust`): Hell oder dunkel sagt das Licht am Ort des Autos, also auch im Tunnel.
    Bremsen erkennt die Mod daran, dass das Auto schneller langsamer wird als beim Rollen.
 
-Das Maul des Kampfautos zeichnet die Mod genau so, wie es das Pack für die Zahl im Item vorgibt. Kennt die Mod den Aufbau
+Das Maul des Kampfautos zeichnet die Mod genau so, wie es das Pack für die Zahl im Item vorgibt. Den Turm des Panzerwagens dreht der Server als
+eigene Item-Displays (`minecraft:air` mit dem Namen des Teils, `java/assets/minecraft/items/air.json` im Pack); mit so einem Turm neigt sich das Auto nicht, sonst
+stünde er schief darauf. Kennt die Mod den Aufbau
 eines Modells nicht, bleibt das Auto so, wie das Pack es zeigt.
 
 ## Weichere Bewegung

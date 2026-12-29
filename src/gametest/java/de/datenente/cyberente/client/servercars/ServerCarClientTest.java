@@ -78,6 +78,7 @@ public class ServerCarClientTest implements FabricClientGameTest {
             context.takeScreenshot("server-car-mouth-open");
             context.runOnClient(ServerCarClientTest::checkLayers);
             server.runCommand("kill @e[tag=standing]");
+            showTurrets(context, server);
 
             summon(server, 0, 0, "blue", "car");
             server.runCommand("tp @p 5.2 99.4 8.4 facing 1.0 98.7 7.6");
@@ -92,6 +93,58 @@ public class ServerCarClientTest implements FabricClientGameTest {
                 check(motion.wheelAngle(0.25F, 1.0F) != 0.0F, "the wheels roll");
             });
         }
+    }
+
+    /** From right to left: the turret of the model, one that the server turns, and names that no pack knows. */
+    private static void showTurrets(ClientGameTestContext context, TestServerContext server) {
+        summon(server, 4, 0, "armored_red", "turret");
+        summonTurret(server, 0, "car_armored_turret_red", "car_armored_gun");
+        summonTurret(server, -4, "car_unknown_turret_red", "car_unknown_gun");
+        server.runCommand("tp @p 0 103 9 180 15");
+        context.waitTicks(20);
+        context.takeScreenshot("server-car-turrets");
+        context.runOnClient(client -> {
+            // Body, wheels and steering wheel, then turret and cannon or one empty layer
+            check(layersAt(client, 4) == 8, "a car draws its own turret: " + layersAt(client, 4));
+            check(layersAt(client, 0) == 7, "or leaves it to the server: " + layersAt(client, 0));
+        });
+        server.runCommand("kill @e[tag=turret]");
+    }
+
+    /** A car on a seat, like on the server, with its turret turned to the left. */
+    private static void summonTurret(TestServerContext server, int x, String... parts) {
+        StringBuilder passengers = new StringBuilder(
+                item(
+                        "0f,0f,0f,1f",
+                        "\"minecraft:item_model\":\"cyberente:car_armored_red\",\"minecraft:custom_model_data\":{floats:[1f]}"));
+        for (String part : parts) {
+            passengers
+                    .append(',')
+                    .append(item(
+                            "0f,0.3827f,0f,0.9239f",
+                            "\"minecraft:item_model\":\"minecraft:air\",\"minecraft:custom_model_data\":{strings:[\"cyberente:"
+                                    + part + "\"]}"));
+        }
+        server.runCommand("summon minecraft:item_display %d %d 0 {Tags:[\"turret\"],Passengers:[%s]}"
+                .formatted(x, HEIGHT, passengers));
+    }
+
+    private static String item(String rotation, String components) {
+        return ("{id:\"minecraft:item_display\",Tags:[\"turret\"],item_display:\"fixed\",transformation:{"
+                        + "translation:[0f,0f,0f],scale:[1f,1f,1f],right_rotation:[0f,0f,0f,1f],left_rotation:[%s]},"
+                        + "item:{id:\"minecraft:paper\",count:1,components:{%s}}}")
+                .formatted(rotation, components);
+    }
+
+    private static int layersAt(Minecraft client, int x) {
+        for (Entity entity : client.level.entitiesForRendering()) {
+            if (entity.blockPosition().getX() != x || !ServerCars.isCar(entity)) continue;
+            LayerCounter layers = new LayerCounter();
+            ItemStack item = ((Display.ItemDisplay) entity).itemRenderState().itemStack();
+            client.getItemModelResolver().updateForNonLiving(layers, item, ItemDisplayContext.FIXED, entity);
+            return layers.count;
+        }
+        throw new AssertionError("there is no car at " + x);
     }
 
     private static void checkModels(Minecraft client) {

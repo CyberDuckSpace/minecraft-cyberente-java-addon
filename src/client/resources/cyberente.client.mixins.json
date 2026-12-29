@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "de.datenente.cyberente.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "MenuScreensMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -29,6 +29,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import org.joml.Quaternionfc;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
@@ -40,9 +41,15 @@ public final class Displays {
 
     /** The item model that a display shows, null if it is something else or has not got its data yet. */
     public static @Nullable Identifier itemModelOf(Entity entity) {
+        ItemStack item = itemOf(entity);
+        return item == null ? null : item.get(DataComponents.ITEM_MODEL);
+    }
+
+    /** The item that a display shows, null if it is something else or has not got its data yet. */
+    public static @Nullable ItemStack itemOf(Entity entity) {
         if (!(entity instanceof Display.ItemDisplay display) || display.renderState() == null) return null;
         Display.ItemDisplay.ItemRenderState item = display.itemRenderState();
-        return item == null ? null : item.itemStack().get(DataComponents.ITEM_MODEL);
+        return item == null ? null : item.itemStack();
     }
 
     /** The server turns a vehicle with the transformation, the entity itself keeps its direction. */

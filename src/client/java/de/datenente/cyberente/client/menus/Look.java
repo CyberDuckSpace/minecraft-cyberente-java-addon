@@ -24,9 +24,12 @@
 package de.datenente.cyberente.client.menus;
 
 import de.datenente.cyberente.client.menus.MenuLayout.Box;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
+import net.minecraft.world.item.ItemStack;
 
 /** A screen of a spaceship: dark, with turquoise lines and cut corners like the hexagon of the logo. */
 final class Look {
@@ -51,6 +54,9 @@ final class Look {
     /** Over a button that cannot be used now. */
     private static final int LOCKED = 0x900A1525;
 
+    private static final int LOGO = 16;
+    private static final int TITLE_GAP = 6;
+    private static final int LINE_HEIGHT = 9;
     private static final int WINDOW_CORNER = 10;
     private static final int CORNER = 3;
 
@@ -106,11 +112,34 @@ final class Look {
         cut(graphics, inside(window, 2), WINDOW_CORNER - 1, TOP, BOTTOM);
     }
 
+    /** The duck, the title and a line below, for the box at the top of a window. */
+    static void title(GuiGraphicsExtractor graphics, Font font, ItemStack logo, Component title, Box box) {
+        int middle = box.y() + box.height() / 2 + 1;
+        graphics.item(logo, box.x(), middle - LOGO / 2);
+        int left = box.x() + LOGO + TITLE_GAP;
+        // A long title takes the place of the signal
+        boolean hasSignal = LOGO + TITLE_GAP + font.width(title) + 56 < box.width();
+        int right = box.right() - (hasSignal ? 50 : 4);
+        Component text = Component.empty().withColor(TEXT).append(title);
+        int end = Math.min(right, left + font.width(text));
+        graphics.textRenderer(GuiGraphicsExtractor.HoveredTextEffects.NONE)
+                .acceptScrollingWithDefaultCenter(
+                        text, left, end, middle - LINE_HEIGHT / 2 - 1, middle + LINE_HEIGHT / 2 + 1);
+        if (hasSignal) signal(graphics, box.right() - 4, middle);
+        graphics.fill(box.x(), box.bottom() - 3, box.right(), box.bottom() - 2, LINE);
+    }
+
     /** The line of the logo that looks like a signal. */
-    static void signal(GuiGraphicsExtractor graphics, int right, int y) {
+    private static void signal(GuiGraphicsExtractor graphics, int right, int y) {
         graphics.fill(right - 26, y, right, y + 1, LINE);
         graphics.fill(right - 36, y, right - 30, y + 1, LINE);
         graphics.fill(right - 43, y, right - 40, y + 1, LINE);
+    }
+
+    /** The frame around a place for an item. */
+    static void slot(GuiGraphicsExtractor graphics, int x, int y) {
+        cut(graphics, new Box(x - 1, y - 1, 18, 18), 1, FIELD_LINE, FIELD_LINE);
+        graphics.fill(x, y, x + 16, y + 16, ROW);
     }
 
     static void row(GuiGraphicsExtractor graphics, AbstractWidget row, boolean chosen) {

@@ -43,11 +43,22 @@ class CarMotionTest {
         this.yaw += turn;
         this.x -= Math.sin(Math.toRadians(this.yaw)) * distance;
         this.z += Math.cos(Math.toRadians(this.yaw)) * distance;
-        this.motion.tick(this.x, this.z, this.yaw);
+        this.motion.tick(this.x, this.z, this.yaw, true);
     }
 
     private void drive(double distance, float turn, int ticks) {
         for (int tick = 0; tick < ticks; tick++) drive(distance, turn);
+    }
+
+    @Test
+    void aCarWithATurretDoesNotTilt() {
+        double place = 0.0;
+        for (int tick = 0; tick < 20; tick++) {
+            place += tick * 0.02;
+            this.motion.tick(place, place, tick * TURN, false);
+            assertEquals(0.0F, this.motion.pitch(1.0F));
+            assertEquals(0.0F, this.motion.lean(1.0F));
+        }
     }
 
     @Test

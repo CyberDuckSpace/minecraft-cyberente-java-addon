@@ -23,7 +23,11 @@
  */
 package de.datenente.cyberente.client.servercars;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
+import org.jspecify.annotations.Nullable;
 
 /** The names the CyberEnte server and its resource pack use for cars. */
 final class CarNames {
@@ -31,6 +35,9 @@ final class CarNames {
     static final String NAMESPACE = "cyberente";
     /** A client that registers this channel gets the car models, even without the resource pack. */
     static final Identifier CHANNEL = Identifier.fromNamespaceAndPath(NAMESPACE, "cars");
+
+    /** A part of a turret has this item model, its name is in the custom model data. */
+    private static final Identifier TURRET_LOOK = Identifier.withDefaultNamespace("air");
 
     private static final String MODEL_PREFIX = "car_";
     private static final String TEXTURE_PREFIX = "item/car/";
@@ -41,6 +48,15 @@ final class CarNames {
     /** Whether an item model is a car: {@code cyberente:car_red}, {@code cyberente:car_van_red}, … */
     static boolean isCar(Identifier itemModel) {
         return itemModel.getNamespace().equals(NAMESPACE) && itemModel.getPath().startsWith(MODEL_PREFIX);
+    }
+
+    /** Whether a display shows a part of the turret of an armoured car, null = it shows no item. */
+    static boolean isTurret(@Nullable ItemStack item) {
+        if (item == null || !TURRET_LOOK.equals(item.get(DataComponents.ITEM_MODEL))) return false;
+        CustomModelData look = item.get(DataComponents.CUSTOM_MODEL_DATA);
+        String name = look == null ? null : look.getString(0);
+        Identifier part = name == null ? null : Identifier.tryParse(name);
+        return part != null && isCar(part);
     }
 
     static boolean isTire(Identifier texture) {
