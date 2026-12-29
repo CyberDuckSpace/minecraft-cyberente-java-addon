@@ -40,6 +40,13 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
+// The game test plays the server of the same examples as the unit tests
+processGametestResources {
+    from(sourceSets.test.resources) {
+        include 'mod-menu/**'
+    }
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
