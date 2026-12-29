@@ -17,7 +17,7 @@ Zustand der Knöpfe.
 
 ## Inventare
 
-Auch Inventare mit echten Items sehen so aus: Verkaufen, Lager, Stationskiste, Frachtbox, Verladekiste, Laderaum, Anzugbank, Rucksack und Menüs als „Inventar“.
+Auch Inventare mit echten Items sehen so aus: Verkaufen, Lager, Stationskiste, Frachtbox, Verladekiste, Laderaum, Upgrade-Bank, Rucksack und Menüs als „Inventar“.
 Nur das Aussehen ist anders, Klicken, Umschalt-Klick, Ziehen und Zifferntasten gehen wie bei einer Truhe. Andere Truhen bleiben, wie sie sind.
 
 Der Server markiert den Titel (`insertion` = `cyberente:window/1`, in Core `OwnWindow`). `MenuScreensMixin` fragt `ServerWindows`, bevor das Spiel die Truhe
