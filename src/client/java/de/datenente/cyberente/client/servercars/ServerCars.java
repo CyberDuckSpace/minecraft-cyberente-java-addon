@@ -88,7 +88,9 @@ public final class ServerCars {
         Vec3 place = entity.position();
         ServerCar car = entity.getAttachedOrCreate(CAR, ServerCar::new);
         boolean driven = Displays.isDriven(entity);
-        car.tick(place.x, place.z, yaw, level.getMaxLocalRawBrightness(entity.blockPosition()), driven);
+        // The server draws the turret of an armoured car on its own: it would not stay on a body that tilts
+        boolean tilts = !carriesTurret(entity);
+        car.tick(place.x, place.z, yaw, tilts, level.getMaxLocalRawBrightness(entity.blockPosition()), driven);
         if (driven) {
             CarExhaust.tick(
                     entity,
@@ -97,6 +99,15 @@ public final class ServerCars {
                     car.motion().way(),
                     car.lights().acceleration());
         }
+    }
+
+    private static boolean carriesTurret(Entity car) {
+        Entity seat = car.getVehicle();
+        if (seat == null) return false;
+        for (Entity part : seat.getPassengers()) {
+            if (part != car && CarNames.isTurret(Displays.itemOf(part))) return true;
+        }
+        return false;
     }
 
     private static List<Vector3fc> exhaustsOf(Identifier look) {

@@ -12,8 +12,11 @@ import sys
 from pathlib import Path
 
 NAMESPACE = "cyberente"
-TARGET = Path(__file__).resolve().parent.parent / "src/main/resources/assets" / NAMESPACE
-FOLDERS = ("items", "models/item/car", "textures/item/car")
+ASSETS = Path(__file__).resolve().parent.parent / "src/main/resources/assets"
+TARGET = ASSETS / NAMESPACE
+# Der Turm des Panzerwagens: Luft, die mit custom_model_data zu einem Teil des Turms wird
+TURRETS = "minecraft/items/air.json"
+FOLDERS = ("models/item/car", "textures/item/car")
 
 
 def references(value, key: str):
@@ -35,9 +38,14 @@ def path_of(identifier: str) -> str:
     return path
 
 
-def copy_json(source: Path, name: str) -> dict:
+def models_in(item: dict) -> list:
+    """Die Modelle des Packs in einem Item; die von Minecraft hat jeder."""
+    return [path_of(model) for model in references(item, "model") if not model.startswith("minecraft:")]
+
+
+def copy_json(source: Path, name: str, root: Path = TARGET) -> dict:
     data = json.loads((source / name).read_text(encoding="utf-8"))
-    target = TARGET / name
+    target = root / name
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
     return data
@@ -52,10 +60,14 @@ def main() -> None:
         sys.exit(f"Keine Autos in {source}")
     for folder in FOLDERS:
         shutil.rmtree(TARGET / folder, ignore_errors=True)
+    # Daneben liegen die Schiffe
+    for old in (TARGET / "items").glob("car_*.json"):
+        old.unlink()
 
     models, textures = [], set()
     for item in items:
-        models += map(path_of, references(copy_json(source, f"items/{item.name}"), "model"))
+        models += models_in(copy_json(source, f"items/{item.name}"))
+    models += models_in(copy_json(source.parent, TURRETS, ASSETS))
     seen = set()
     while models:
         model = models.pop()

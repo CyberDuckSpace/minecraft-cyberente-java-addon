@@ -30,9 +30,12 @@ record ServerCar(CarMotion motion, CarLights lights) {
         this(new CarMotion(), new CarLights());
     }
 
-    /** @param brightness of the place, 0 to 15 */
-    void tick(double x, double z, float yaw, int brightness, boolean driven) {
-        this.motion.tick(x, z, yaw);
+    /**
+     * @param tilts whether the body moves on its wheels
+     * @param brightness of the place, 0 to 15
+     */
+    void tick(double x, double z, float yaw, boolean tilts, int brightness, boolean driven) {
+        this.motion.tick(x, z, yaw, tilts);
         this.lights.tick(brightness, driven, this.motion.way());
     }
 }
