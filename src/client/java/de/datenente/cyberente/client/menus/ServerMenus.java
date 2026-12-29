@@ -113,9 +113,14 @@ public final class ServerMenus {
             screen.closeByServer();
     }
 
+    /** Whether the server has the plugin of this mod. */
+    public static boolean isOnCyberEnte() {
+        return ClientPlayNetworking.canSend(MenuAnswerPayload.TYPE);
+    }
+
     private static void send(String answer) {
         // Not any more while the player leaves
-        if (ClientPlayNetworking.canSend(MenuAnswerPayload.TYPE)) {
+        if (isOnCyberEnte()) {
             ClientPlayNetworking.send(new MenuAnswerPayload(answer));
         }
     }
