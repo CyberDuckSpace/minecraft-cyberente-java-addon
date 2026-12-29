@@ -3,7 +3,7 @@
   "id": "cyberente",
   "version": "${version}",
   "name": "CyberEnte Java-Addon",
-  "description": "v${version} für Minecraft ${minecraft_version} (Java 25)\n\nAutos zum Craften und Fahren, auch für den CyberEnte-Server:\n• Sechs Autos in 12 Farben\n• Kampfauto, das Mobs rammt und beißt\n• Auf dem CyberEnte-Server: Autos mit drehenden Rädern, Boote auch ohne Resource-Pack",
+  "description": "v${version} für Minecraft ${minecraft_version} (Java 25)\n\nAutos zum Craften und Fahren, auch für den CyberEnte-Server:\n• Sechs Autos in 12 Farben\n• Kampfauto, das Mobs rammt und beißt\n• Auf dem CyberEnte-Server: Autos mit drehenden Rädern, Boote auch ohne Resource-Pack, eigene Fenster für die Menüs",
   "authors": ["CyberEnte", "KeksGauner"],
   "contact": {
     "homepage": "https://cyberduckspace.de",

@@ -23,10 +23,7 @@
  */
 package de.datenente.cyberente.client.serveritems;
 
-import de.datenente.cyberente.CyberEnte;
 import de.datenente.cyberente.cars.CarContent;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -34,28 +31,19 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtAccounter;
-import net.minecraft.nbt.NbtIo;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * The tab "CyberEnte-Server" of the creative inventory: UFO, vehicles, tools ... as the server knows them. Without its
  * list the tab is empty, and Minecraft does not show empty ones.
  */
 public final class ServerItems {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(CyberEnte.MOD_ID);
 
     private static final CreativeModeTab TAB = FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.cyberente_addon.server"))
@@ -92,23 +80,10 @@ public final class ServerItems {
     /** The other tabs stay: Minecraft has built them already or does so when the inventory is opened. */
     static void show(ServerItemsPayload payload, ClientLevel level) {
         items = payload.items().stream()
-                .map(item -> read(item, level.registryAccess()))
+                .map(item -> ItemBytes.read(item, level.registryAccess()))
                 .flatMap(Optional::stream)
                 .toList();
         TAB.buildContents(
                 new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), false, level.registryAccess()));
-    }
-
-    /** Empty for an item this version of Minecraft does not know. */
-    private static Optional<ItemStack> read(byte[] item, HolderLookup.Provider registries) {
-        try {
-            CompoundTag tag = NbtIo.readCompressed(new ByteArrayInputStream(item), NbtAccounter.uncompressedQuota());
-            return ItemStack.CODEC
-                    .parse(registries.createSerializationContext(NbtOps.INSTANCE), tag)
-                    .resultOrPartial(problem -> LOGGER.warn("Item of the server: {}", problem));
-        } catch (IOException exception) {
-            LOGGER.warn("Item of the server", exception);
-            return Optional.empty();
-        }
     }
 }

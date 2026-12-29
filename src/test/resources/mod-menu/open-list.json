@@ -1,0 +1,28 @@
+{
+  "type": "open",
+  "menu": 7,
+  "kind": "list",
+  "title": {"text": "Shop", "color": "gold"},
+  "texts": [{"text": "Willkommen"}],
+  "inputs": [],
+  "tabs": [
+    {"button": 0, "label": {"text": "Kaufen"}, "icon": {"item": "minecraft:emerald"}, "chosen": true},
+    {"button": 1, "label": {"text": "Verkaufen"}}
+  ],
+  "buttons": [
+    {"button": 2, "label": {"text": "Laterne"}, "hint": {"text": "5 Coins"}, "icon": {"item": "minecraft:lantern"}},
+    {"button": 3, "label": {"text": "UFO"}, "icon": {"item": "minecraft:paper", "data": "AQID"}, "locked": true}
+  ],
+  "columns": 2,
+  "page": 2,
+  "pages": 3,
+  "previous": {"button": 4, "label": {"text": "Seite 1"}},
+  "next": {"button": 5, "label": {"text": "Seite 3"}},
+  "exit": {"button": 6, "label": {"text": "Schließen"}, "icon": {"item": "minecraft:barrier"}, "closes": true},
+  "search": {
+    "button": 7,
+    "label": {"text": "Suchen"},
+    "icon": {"item": "minecraft:spyglass"},
+    "input": {"key": "search", "label": {"text": "Wonach suchst du?"}, "type": "text", "initial": "auto", "max": 40}
+  }
+}
