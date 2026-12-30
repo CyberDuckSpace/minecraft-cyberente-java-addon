@@ -1,7 +1,7 @@
 # CyberEnte Java-Addon – Regeln für Agenten
 
-Es gelten die [harten Regeln](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/agents/rules.md) und
-[Konventionen](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/agents/conventions.md) von CyberEnte.
+Es gelten die [harten Regeln](https://github.com/CyberDuckSpace/minecraft-cyberente/blob/master/docs/agents/rules.md) und
+[Konventionen](https://github.com/CyberDuckSpace/minecraft-cyberente/blob/master/docs/agents/conventions.md) von CyberEnte.
 Hier steht nur, was dieses Repo betrifft.
 
 - **Inhalt:** Fabric-Mod für Minecraft Java, das Gegenstück zum Bedrock-Addon. Läuft ohne das Paper-Plugin.

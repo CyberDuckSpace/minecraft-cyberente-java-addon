@@ -2,9 +2,9 @@
 
 > CyberEnte Java-Addon – Fabric-Mod für die Java Edition von Minecraft. Für den CyberEnte-Server.
 
-[![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-java-addon?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-java-addon/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-java-addon/actions)
-[![Lizenz](https://img.shields.io/github/license/keksgauner/minecraft-cyberente-java-addon?label=Lizenz&style=for-the-badge)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/CyberDuckSpace/minecraft-cyberente-java-addon?label=Release&style=for-the-badge)](https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/CyberDuckSpace/minecraft-cyberente-java-addon/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon/actions)
+[![Lizenz](https://img.shields.io/github/license/CyberDuckSpace/minecraft-cyberente-java-addon?label=Lizenz&style=for-the-badge)](LICENSE)
 
 ![Das Kampfauto auf einer Wiese](images/battle-car.png)
 
@@ -31,7 +31,7 @@
 1. [Fabric](https://fabricmc.net/use/installer/) für Minecraft 26.3 installieren (Java 25).
 2. Diese zwei Dateien in den `mods`-Ordner legen:
    - [Fabric API](https://modrinth.com/mod/fabric-api)
-   - [`CyberEnte-fabric-<Version>-mc<Minecraft>.jar`](https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest)
+   - [`CyberEnte-fabric-<Version>-mc<Minecraft>.jar`](https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon/releases/latest)
 3. Beim Aktualisieren die alte `CyberEnte-…fabric….jar` löschen. Autos in deinen Welten bleiben.
 
 **Wer braucht die Mod?** Auf dem CyberEnte-Server nur du selbst, und auch das ist freiwillig. Auf einem eigenen Fabric-Server der
@@ -40,7 +40,7 @@ Server und alle Spieler.
 ## 📚 Mehr
 
 [Rezepte](docs/recipes.md) · [Entwickeln](docs/development.md) ·
-[Bedrock-Addon](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon) · [Wie alles zusammenhängt](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/architecture.md)
+[Bedrock-Addon](https://github.com/CyberDuckSpace/minecraft-cyberente-bedrock-addon) · [Wie alles zusammenhängt](https://github.com/CyberDuckSpace/minecraft-cyberente/blob/master/docs/architecture.md)
 
 ## 🧪 Selbst bauen
 

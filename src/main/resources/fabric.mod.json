@@ -7,8 +7,8 @@
   "authors": ["CyberEnte", "KeksGauner"],
   "contact": {
     "homepage": "https://cyberduckspace.de",
-    "sources": "https://github.com/keksgauner/minecraft-cyberente-java-addon",
-    "issues": "https://github.com/keksgauner/minecraft-cyberente-java-addon/issues"
+    "sources": "https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon",
+    "issues": "https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon/issues"
   },
   "license": "MIT",
   "icon": "assets/cyberente/icon.png",
