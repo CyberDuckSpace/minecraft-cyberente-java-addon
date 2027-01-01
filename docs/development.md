@@ -3,6 +3,7 @@
 | Ordner in `src/main/java/de/datenente/cyberente` | Inhalt |
 |---|---|
 | `CyberEnte.java` | Start der Mod, verbindet die Funktionen mit Fabric |
+| `start/` | Fehlt die Fabric API, zeigt ein Fenster, was zu tun ist, und das Spiel endet. Sie steht deshalb nur unter `recommends`, sonst käme das Fenster von Fabric |
 | `cars/` | Die Autos (`Car`, `BattleCar`, `ColoredCar`, Modelle in `CarModel`): Fahren (`CarPhysics`), Schaden (`CarRam`, `RamDamage`), Animationen (`StrikeAnimation`, `WheelAnimation`), Item und Registrierung |
 | `info/` | Befehl `/cyberentemod` |
 | `welcome/` | Begrüßung |
