@@ -32,7 +32,10 @@
 2. Diese zwei Dateien in den `mods`-Ordner legen:
    - [Fabric API](https://modrinth.com/mod/fabric-api)
    - [`CyberEnte-fabric-<Version>-mc<Minecraft>.jar`](https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon/releases/latest)
-3. Beim Aktualisieren die alte `CyberEnte-…fabric….jar` löschen. Autos in deinen Welten bleiben.
+   Fehlt die Fabric API, sagt es dir ein Fenster beim Start, mit Knopf zum Herunterladen.
+3. Steht die Mod nicht in der Liste von Mod Menu und Minecraft startet trotzdem, liegt die Datei im falschen Ordner: Im Launcher beim Fabric-Profil den Ordner öffnen, dort
+   gehört sie in `mods`. Ihr Name muss auf `.jar` enden, nicht auf `.zip` oder `.disabled`.
+4. Beim Aktualisieren die alte `CyberEnte-…fabric….jar` löschen. Autos in deinen Welten bleiben.
 
 **Wer braucht die Mod?** Auf dem CyberEnte-Server nur du selbst, und auch das ist freiwillig. Auf einem eigenen Fabric-Server der
 Server und alle Spieler.

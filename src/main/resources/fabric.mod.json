@@ -14,15 +14,18 @@
   "icon": "assets/cyberente/icon.png",
   "environment": "*",
   "entrypoints": {
+    "preLaunch": ["de.datenente.cyberente.start.FabricApiCheck"],
     "main": ["de.datenente.cyberente.CyberEnte"],
     "client": ["de.datenente.cyberente.client.CyberEnteClient"]
   },
   "mixins": [{ "config": "cyberente.client.mixins.json", "environment": "client" }],
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "fabric-api": "*",
     "minecraft": "~${minecraft_version}",
     "java": ">=25"
+  },
+  "recommends": {
+    "fabric-api": "*"
   },
   "breaks": {
     "cyberente_addon": "*"
