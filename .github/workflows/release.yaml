@@ -1,8 +1,8 @@
 # Release on tag or on a new version: builds the jars, writes release notes
 # from the conventional commits since the previous tag (git-cliff) and creates
 # the GitHub release with the files, a SHA-1 table and a SHA256SUMS.txt, signed
-# if there is the secret UPDATE_SIGNING_KEY. Without the signature the mod does
-# not install the release by itself.
+# with the secret UPDATE_SIGNING_KEY. Without it there is no release: the mod
+# only installs signed ones.
 #
 # Triggers:
 # - pushing a tag v* (by hand)
@@ -147,15 +147,15 @@ jobs:
           ls -l
 
       - name: Sign the checksums
-        # CyberEnte-Core checks this (updater/signature/ReleaseSignatures): repository, tag and SHA256SUMS.txt
+        # The mod checks this (client/updates/ReleaseSignatures): repository, tag and SHA256SUMS.txt
         # in one signature. The key stays in memory, it is never in a file or in the log.
         env:
           SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
           TAG: ${{ needs.version.outputs.tag }}
         run: |
           if [ -z "$SIGNING_KEY" ]; then
-            echo "::warning title=Release is not signed::The secret UPDATE_SIGNING_KEY is missing. Servers with requireSignature will not install $TAG."
-            exit 0
+            echo "::error title=Release is not signed::The secret UPDATE_SIGNING_KEY is missing. The mod would refuse to install $TAG."
+            exit 1
           fi
           key() { printf '%s\n' "$SIGNING_KEY"; }
           public="$RUNNER_TEMP/signing.pub"; statement="$RUNNER_TEMP/statement"; signature="$RUNNER_TEMP/signature"
