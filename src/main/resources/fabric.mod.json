@@ -16,7 +16,8 @@
   "entrypoints": {
     "preLaunch": ["de.datenente.cyberente.start.FabricApiCheck"],
     "main": ["de.datenente.cyberente.CyberEnte"],
-    "client": ["de.datenente.cyberente.client.CyberEnteClient"]
+    "client": ["de.datenente.cyberente.client.CyberEnteClient"],
+    "modmenu": ["de.datenente.cyberente.client.updates.ModMenuEntry"]
   },
   "mixins": [{ "config": "cyberente.client.mixins.json", "environment": "client" }],
   "depends": {

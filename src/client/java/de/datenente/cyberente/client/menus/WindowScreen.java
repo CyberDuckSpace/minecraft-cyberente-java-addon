@@ -55,8 +55,6 @@ final class WindowScreen extends AbstractContainerScreen<ChestMenu> {
     /** A place of the mouse outside the screen. */
     private static final int NOWHERE = -1000;
 
-    private final ItemStack logo = MenuIcons.logo();
-
     WindowScreen(ChestMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, WIDTH, AROUND_ROWS + menu.getRowCount() * SLOT);
     }
@@ -79,7 +77,7 @@ final class WindowScreen extends AbstractContainerScreen<ChestMenu> {
                 this.topPos - BORDER,
                 this.imageWidth - 2 * this.titleLabelX,
                 TITLE_HEIGHT);
-        Look.title(graphics, this.font, this.logo, this.title, title);
+        Look.title(graphics, this.font, this.title, title);
         for (Slot slot : this.menu.slots) {
             if (!isFiller(slot)) Look.slot(graphics, this.leftPos + slot.x, this.topPos + slot.y);
         }

@@ -10,9 +10,13 @@
 
 Die Darstellung liegt in `src/client`, dort auch die [Autos](server-cars.md) (`servercars/`) und [Raumschiffe](server-ships.md)
 (`serverships/`) des Servers, ihre weichere Bewegung (`seats/`) und die Lichter (`lights/`),
-dazu die [Menüs](server-menus.md) (`menus/`) und [Items](server-items.md) (`serveritems/`) des Servers, die Tests in `src/test` und `src/gametest`.
+dazu die [Menüs](server-menus.md) (`menus/`) und [Items](server-items.md) (`serveritems/`) des Servers und die [Updates](updates.md) der Mod (`updates/`), die Tests in `src/test` und `src/gametest`.
 
 ## 🚀 Neue Version veröffentlichen
 
 `version` in `gradle.properties` erhöhen und nach `master` bringen. GitHub baut die Mod dann selbst, setzt den Tag
 `v<Version>` und erstellt das Release. Versionen mit Zusatz (`1.0-SNAPSHOT`) werden Vorabversionen.
+
+Das Secret `UPDATE_SIGNING_KEY` signiert das Release ([wie in den anderen Repos](https://github.com/CyberDuckSpace/minecraft-cyberente/blob/master/docs/release-signing.md)).
+Ohne Signatur installiert die Mod es nicht, und der Name der Datei (`CyberEnte-fabric-<Version>-mc<Minecraft>.jar`) muss so bleiben: Daran erkennt sie die
+passende. Spielern zeigt ihr Fenster bis zu fünf Zeilen aus „Neue Features“, „Bugfixes“ und „Performance“.

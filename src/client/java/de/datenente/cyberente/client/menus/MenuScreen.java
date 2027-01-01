@@ -72,7 +72,6 @@ final class MenuScreen extends Screen {
     private static final int MIN_KEY = 90;
 
     private final Consumer<String> server;
-    private final ItemStack logo = MenuIcons.logo();
 
     private ServerMenu menu;
 
@@ -455,7 +454,7 @@ final class MenuScreen extends Screen {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractBackground(graphics, mouseX, mouseY, a);
         Look.window(graphics, this.layout.window());
-        Look.title(graphics, this.font, this.logo, this.menu.title(), this.layout.title());
+        Look.title(graphics, this.font, this.menu.title(), this.layout.title());
         if (this.menu.pages() > 1) drawPage(graphics);
     }
 

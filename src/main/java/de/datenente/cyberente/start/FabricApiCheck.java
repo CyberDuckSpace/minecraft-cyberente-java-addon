@@ -24,7 +24,6 @@
 package de.datenente.cyberente.start;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
@@ -77,11 +76,13 @@ public final class FabricApiCheck implements PreLaunchEntrypoint {
     }
 
     static List<String> command(String classPath, String minecraft, Path mods) {
-        Path bin = Path.of(System.getProperty("java.home"), "bin");
-        // Without a black console on Windows
-        Path windows = bin.resolve("javaw.exe");
-        String java = (Files.exists(windows) ? windows : bin.resolve("java")).toString();
-        return List.of(java, "-cp", classPath, MissingApiWindow.class.getName(), minecraft, mods.toString());
+        return List.of(
+                JavaProgram.path().toString(),
+                "-cp",
+                classPath,
+                MissingApiWindow.class.getName(),
+                minecraft,
+                mods.toString());
     }
 
     private static String ownFiles(FabricLoader fabric) {

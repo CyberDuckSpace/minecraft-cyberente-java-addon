@@ -5,6 +5,13 @@ plugins {
 
 repositories {
     mavenCentral()
+    maven {
+        name = 'Terraformers'
+        url = 'https://maven.terraformersmc.com/releases/'
+        content {
+            includeGroup 'com.terraformersmc'
+        }
+    }
 }
 
 loom {
@@ -30,14 +37,31 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
+    // Optional: only for the button of the settings
+    clientCompileOnly("com.terraformersmc:modmenu:${modmenu_version}") {
+        transitive = false
+    }
+
     testImplementation platform('org.junit:junit-bom:5.13.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation sourceSets.client.output
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Its GitHub
+    gametestImplementation sourceSets.test.output.classesDirs
 }
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+// The tests bring their own GitHub
+tasks.named('runClientGameTest') {
+    doFirst {
+        def settings = file('build/run/clientGameTest/config/cyberente.json')
+        settings.parentFile.mkdirs()
+        settings.text = '{"updates": "off"}'
+    }
 }
 
 // The game test plays the server of the same examples as the unit tests

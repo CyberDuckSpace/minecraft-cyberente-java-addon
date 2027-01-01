@@ -34,7 +34,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 
 /** The items in front of the buttons. */
@@ -44,13 +43,6 @@ final class MenuIcons {
     private static final Identifier UNKNOWN = CarContent.id("unknown");
 
     private MenuIcons() {}
-
-    /** The duck of CyberEnte; the item below it is never seen. */
-    static ItemStack logo() {
-        ItemStack logo = new ItemStack(Items.PAPER);
-        logo.set(DataComponents.ITEM_MODEL, CarContent.id("server_tab"));
-        return logo;
-    }
 
     /** Our look if the resource pack or this mod has it, else the item of the game. Empty if there is none. */
     static ItemStack of(@Nullable Icon icon, Minecraft client) {
