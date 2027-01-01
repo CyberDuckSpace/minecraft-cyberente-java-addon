@@ -24,6 +24,8 @@
 | 🏷️ | Namen über dem Kopf sehen auf CyberEnte aus wie in der Spielerliste, auch mit Verlauf und Regenbogen |
 | 🔔 | Der Server sagt dir, wenn es eine neue Version der Mod gibt |
 
+🔄 Die Mod [aktualisiert sich auf Wunsch selbst](docs/updates.md), mit geprüfter Signatur.
+
 `/cyberentemod` zeigt die installierte Version.
 
 ## 📥 Installation
@@ -35,7 +37,8 @@
    Fehlt die Fabric API, sagt es dir ein Fenster beim Start, mit Knopf zum Herunterladen.
 3. Steht die Mod nicht in der Liste von Mod Menu und Minecraft startet trotzdem, liegt die Datei im falschen Ordner: Im Launcher beim Fabric-Profil den Ordner öffnen, dort
    gehört sie in `mods`. Ihr Name muss auf `.jar` enden, nicht auf `.zip` oder `.disabled`.
-4. Beim Aktualisieren die alte `CyberEnte-…fabric….jar` löschen. Autos in deinen Welten bleiben.
+4. Gibt es eine neue Version, fragt dich ein Fenster auf dem Titelbild ([mehr](docs/updates.md)). Tauschst du die Datei von Hand, lösche die alte
+   `CyberEnte-…fabric….jar`. Autos in deinen Welten bleiben.
 
 **Wer braucht die Mod?** Auf dem CyberEnte-Server nur du selbst, und auch das ist freiwillig. Auf einem eigenen Fabric-Server der
 Server und alle Spieler.

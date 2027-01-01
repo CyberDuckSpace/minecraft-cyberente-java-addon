@@ -23,13 +23,15 @@
  */
 package de.datenente.cyberente.client.menus;
 
+import de.datenente.cyberente.cars.CarContent;
 import de.datenente.cyberente.client.menus.MenuLayout.Box;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.minecraft.world.item.ItemStack;
 
 /** A screen of a spaceship: dark, with turquoise lines and cut corners like the hexagon of the logo. */
 final class Look {
@@ -54,6 +56,10 @@ final class Look {
     /** Over a button that cannot be used now. */
     private static final int LOCKED = 0x900A1525;
 
+    /** A picture and no item: on the title screen there are no items yet. */
+    private static final Identifier DUCK = CarContent.id("textures/item/server_tab.png");
+
+    private static final int DUCK_SIZE = 32;
     private static final int LOGO = 16;
     private static final int TITLE_GAP = 6;
     private static final int LINE_HEIGHT = 9;
@@ -113,9 +119,21 @@ final class Look {
     }
 
     /** The duck, the title and a line below, for the box at the top of a window. */
-    static void title(GuiGraphicsExtractor graphics, Font font, ItemStack logo, Component title, Box box) {
+    static void title(GuiGraphicsExtractor graphics, Font font, Component title, Box box) {
         int middle = box.y() + box.height() / 2 + 1;
-        graphics.item(logo, box.x(), middle - LOGO / 2);
+        graphics.blit(
+                RenderPipelines.GUI_TEXTURED,
+                DUCK,
+                box.x(),
+                middle - LOGO / 2,
+                0,
+                0,
+                LOGO,
+                LOGO,
+                DUCK_SIZE,
+                DUCK_SIZE,
+                DUCK_SIZE,
+                DUCK_SIZE);
         int left = box.x() + LOGO + TITLE_GAP;
         // A long title takes the place of the signal
         boolean hasSignal = LOGO + TITLE_GAP + font.width(title) + 56 < box.width();

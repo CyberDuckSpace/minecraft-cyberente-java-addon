@@ -33,6 +33,7 @@ import de.datenente.cyberente.client.seats.SmoothSeats;
 import de.datenente.cyberente.client.servercars.ServerCars;
 import de.datenente.cyberente.client.serveritems.ServerItems;
 import de.datenente.cyberente.client.serverships.ServerShips;
+import de.datenente.cyberente.client.updates.Updates;
 import de.datenente.cyberente.info.ModOnServer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -57,5 +58,6 @@ public class CyberEnteClient implements ClientModInitializer {
         ServerItems.register();
         ServerMenus.register();
         VersionPayload.register();
+        Updates.start();
     }
 }

@@ -1,6 +1,8 @@
 # Release on tag or on a new version: builds the jars, writes release notes
 # from the conventional commits since the previous tag (git-cliff) and creates
-# the GitHub release with the files, a SHA-1 table and a SHA256SUMS.txt.
+# the GitHub release with the files, a SHA-1 table and a SHA256SUMS.txt, signed
+# with the secret UPDATE_SIGNING_KEY. Without it there is no release: the mod
+# only installs signed ones.
 #
 # Triggers:
 # - pushing a tag v* (by hand)
@@ -29,7 +31,7 @@ env:
   SUBMODULES: 'false'                       # false, true or recursive
   NOTES_HEADER: |                           # markdown above the changelog
     ## Installation
-    `CyberEnte-fabric-….jar` (unten) und die [Fabric API](https://modrinth.com/mod/fabric-api) in den `mods/`-Ordner legen (Minecraft 26.3 mit Fabric, Java 25). Auf Servern brauchen Server und alle Spieler die Mod. Beim Aktualisieren die alte Datei löschen.
+    `CyberEnte-fabric-….jar` (unten) und die [Fabric API](https://modrinth.com/mod/fabric-api) in den `mods/`-Ordner legen (Minecraft 26.3 mit Fabric, Java 25). Auf Servern brauchen Server und alle Spieler die Mod. Ab Version 2.5.0 aktualisiert sich die Mod auf Wunsch selbst. Wer die Datei von Hand tauscht, löscht die alte.
   # ---------------------------------------------------------------------------
   JAVA_VERSION: '25'
 
@@ -143,6 +145,28 @@ jobs:
           } > "$RUNNER_TEMP/CHECKSUMS.md"
           sha256sum -- * > SHA256SUMS.txt
           ls -l
+
+      - name: Sign the checksums
+        # The mod checks this (client/updates/ReleaseSignatures): repository, tag and SHA256SUMS.txt
+        # in one signature. The key stays in memory, it is never in a file or in the log.
+        env:
+          SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error title=Release is not signed::The secret UPDATE_SIGNING_KEY is missing. The mod would refuse to install $TAG."
+            exit 1
+          fi
+          key() { printf '%s\n' "$SIGNING_KEY"; }
+          public="$RUNNER_TEMP/signing.pub"; statement="$RUNNER_TEMP/statement"; signature="$RUNNER_TEMP/signature"
+          openssl pkey -in <(key) -pubout -outform DER -out "$public"
+          if [ "$(stat -c %s "$public")" != 44 ]; then echo "::error::UPDATE_SIGNING_KEY is not an Ed25519 key"; exit 1; fi
+          { printf 'CyberEnte release 1\n%s\n%s\n' "${GITHUB_REPOSITORY,,}" "$TAG"; cat dist/SHA256SUMS.txt; } > "$statement"
+          openssl pkeyutl -sign -rawin -inkey <(key) -in "$statement" -out "$signature"
+          openssl pkeyutl -verify -rawin -pubin -keyform DER -inkey "$public" -in "$statement" -sigfile "$signature"
+          id=$(sha256sum "$public" | cut -c1-16)
+          echo "$id $(base64 -w0 "$signature")" > dist/SHA256SUMS.txt.sig
+          echo "Signed $TAG with key $id"
 
       - name: Write git-cliff config
         env:

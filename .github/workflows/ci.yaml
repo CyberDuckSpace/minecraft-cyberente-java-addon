@@ -44,3 +44,31 @@ jobs:
 
     - name: Build with Gradle Wrapper
       run: ./gradlew build
+
+  # Only Windows locks a mod that runs, and macOS has file names of its own: the updater has to work there, too
+  updater:
+    name: Updater (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up JDK
+      uses: actions/setup-java@v4
+      with:
+        java-version: '25'
+        distribution: 'temurin'
+
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v4
+
+    - name: Test the updater
+      shell: bash
+      run: bash ./gradlew test --tests 'de.datenente.cyberente.client.updates.*'
