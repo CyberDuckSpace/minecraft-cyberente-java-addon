@@ -26,6 +26,7 @@ package de.datenente.cyberente.client.menus;
 import com.mojang.serialization.JsonOps;
 import de.datenente.cyberente.CyberEnte;
 import de.datenente.cyberente.client.menus.MenuReader.Message;
+import de.datenente.cyberente.client.modes.ModeFrame;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -71,6 +72,7 @@ public final class ServerMenus {
         switch (message.type()) {
             case Message.OPEN -> open(message, client);
             case Message.CLOSE -> close(message.menu(), client);
+            case Message.MODE -> ModeFrame.show(message.color());
             default -> LOGGER.debug("Unknown message about menus: {}", message.type());
         }
     }

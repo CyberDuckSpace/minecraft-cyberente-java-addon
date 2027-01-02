@@ -26,11 +26,8 @@ package de.datenente.cyberente.client.updates;
 import de.datenente.cyberente.client.menus.OwnWindow.Choice;
 import de.datenente.cyberente.client.menus.OwnWindow.Content;
 import de.datenente.cyberente.client.menus.OwnWindow.Style;
-import de.datenente.cyberente.client.updates.UpdateSettings.Mode;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -110,20 +107,5 @@ final class UpdateWindows {
                 List.of(text("nothing_installed"), Component.translatable(reason.key())),
                 reason.canDownload() ? List.of(button("download", Style.MAIN, download), end) : List.of(end),
                 reason.canDownload() ? 2 : 1);
-    }
-
-    static Content settings(Mode chosen, Consumer<Mode> choose, Runnable close) {
-        Stream<Choice> modes = Arrays.stream(Mode.values())
-                .map(mode -> new Choice(
-                        text("mode." + mode.key()),
-                        null,
-                        mode == chosen ? Style.CHOSEN_OPTION : Style.OPTION,
-                        () -> choose.accept(mode)));
-        return new Content(
-                text("settings"),
-                List.of(text("settings.about")),
-                Stream.concat(modes, Stream.of(button("done", Style.USUAL, close)))
-                        .toList(),
-                1);
     }
 }

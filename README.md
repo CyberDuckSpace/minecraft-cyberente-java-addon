@@ -21,6 +21,7 @@
 | 🛸 | [UFO und Raumschiffe](docs/server-ships.md) leuchten und haben Triebwerksfeuer, auch ohne Resource-Pack mit eigenem Modell |
 | 🎒 | Kreativinventar auf dem CyberEnte-Server: Der Reiter „CyberEnte-Server“ zeigt UFO, Fahrzeuge und alle anderen Items des Servers ([mehr](docs/server-items.md)) |
 | 🖥️ | [Menüs des Servers](docs/server-menus.md) öffnen sich in einem eigenen Fenster im Stil eines Raumschiffs, mit Suche, Reitern und Tastatur; auch Lager, Verkauf und andere Inventare sehen so aus |
+| 🟡 | [Leuchtender Rand](docs/server-menus.md#rand-in-admin-modi), solange ein Admin-Modus an ist, abschaltbar |
 | 🏷️ | Namen über dem Kopf sehen auf CyberEnte aus wie in der Spielerliste, auch mit Verlauf und Regenbogen |
 | 🔔 | Der Server sagt dir, wenn es eine neue Version der Mod gibt |
 

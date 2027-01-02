@@ -25,8 +25,10 @@ package de.datenente.cyberente.client.updates;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import de.datenente.cyberente.client.menus.OwnWindow;
+import de.datenente.cyberente.client.settings.ModSettings.UpdateMode;
+import de.datenente.cyberente.client.settings.SettingsFile;
+import de.datenente.cyberente.client.settings.SettingsWindow;
 import de.datenente.cyberente.client.updates.FakeGitHub.FakeRelease;
-import de.datenente.cyberente.client.updates.UpdateSettings.Mode;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -93,7 +95,7 @@ public class UpdatesClientTest implements FabricClientGameTest {
     // region A new start of the game
     private record Game(Path mods, SettingsFile settings) {}
 
-    private static Game start(ClientGameTestContext context, FakeGitHub server, Mode mode, boolean isInFolder)
+    private static Game start(ClientGameTestContext context, FakeGitHub server, UpdateMode mode, boolean isInFolder)
             throws IOException, VersionParsingException {
         Path folder = Files.createTempDirectory("updates");
         Path mods = Files.createDirectory(folder.resolve("mods"));
@@ -163,7 +165,7 @@ public class UpdatesClientTest implements FabricClientGameTest {
 
     private static void installs(ClientGameTestContext context, FakeGitHub server)
             throws IOException, VersionParsingException {
-        Game game = start(context, server, Mode.ASK, true);
+        Game game = start(context, server, UpdateMode.ASK, true);
         waitForWindow(context);
         context.getInput().resizeWindow(1000, 560);
         context.waitTicks(3);
@@ -176,14 +178,14 @@ public class UpdatesClientTest implements FabricClientGameTest {
         ModSwap.swap(game.mods());
         check(Files.exists(game.mods().resolve(NEW)), "the new version is there");
         check(!Files.exists(game.mods().resolve(OLD)), "the old version is gone");
-        check(game.settings().load().mode() == Mode.ASK, "once is not for always");
+        check(game.settings().load().updates() == UpdateMode.ASK, "once is not for always");
         click(context, "continue");
         context.waitForScreen(TitleScreen.class);
     }
 
     private static void skips(ClientGameTestContext context, FakeGitHub server)
             throws IOException, VersionParsingException {
-        Game game = start(context, server, Mode.ASK, true);
+        Game game = start(context, server, UpdateMode.ASK, true);
         waitForWindow(context);
         click(context, "later");
         context.waitForScreen(TitleScreen.class);
@@ -198,12 +200,12 @@ public class UpdatesClientTest implements FabricClientGameTest {
 
     private static void installsWithoutAsking(ClientGameTestContext context, FakeGitHub server)
             throws IOException, VersionParsingException {
-        Game game = start(context, server, Mode.ASK, true);
+        Game game = start(context, server, UpdateMode.ASK, true);
         waitForWindow(context);
         click(context, "always");
         context.waitFor(client -> has(client.gui.screen(), "quit"));
-        check(game.settings().load().mode() == Mode.AUTOMATIC, "remembers it");
-        Game next = start(context, server, Mode.AUTOMATIC, true);
+        check(game.settings().load().updates() == UpdateMode.AUTOMATIC, "remembers it");
+        Game next = start(context, server, UpdateMode.AUTOMATIC, true);
         Path plan = next.mods().resolve(ModSwap.FOLDER).resolve(ModSwap.PLAN);
         context.waitFor(client -> Files.exists(plan));
         context.waitTicks(20);
@@ -213,7 +215,7 @@ public class UpdatesClientTest implements FabricClientGameTest {
 
     private static void leadsToTheDownload(ClientGameTestContext context, FakeGitHub server)
             throws IOException, VersionParsingException {
-        start(context, server, Mode.AUTOMATIC, false);
+        start(context, server, UpdateMode.AUTOMATIC, false);
         waitForWindow(context);
         context.takeScreenshot("update-by-hand");
         click(context, "download");
@@ -223,7 +225,7 @@ public class UpdatesClientTest implements FabricClientGameTest {
 
     private static void refuses(ClientGameTestContext context, FakeGitHub server)
             throws IOException, VersionParsingException {
-        Game game = start(context, server, Mode.ASK, true);
+        Game game = start(context, server, UpdateMode.ASK, true);
         waitForWindow(context);
         click(context, "now");
         context.waitFor(client -> has(client.gui.screen(), "close") && !has(client.gui.screen(), "now"));
@@ -236,11 +238,11 @@ public class UpdatesClientTest implements FabricClientGameTest {
 
     private static void showsSettings(ClientGameTestContext context) {
         context.runOnClient(
-                client -> client.gui.setScreen(UpdateSettingsWindow.of(client.gui.screen(), SettingsFile.ofGame())));
+                client -> client.gui.setScreen(SettingsWindow.of(client.gui.screen(), SettingsFile.ofGame())));
         waitForWindow(context);
         click(context, "mode.automatic");
         context.takeScreenshot("update-settings");
-        check(SettingsFile.ofGame().load().mode() == Mode.AUTOMATIC, "chosen");
+        check(SettingsFile.ofGame().load().updates() == UpdateMode.AUTOMATIC, "chosen");
         click(context, "mode.off");
         click(context, "done");
         context.waitForScreen(TitleScreen.class);

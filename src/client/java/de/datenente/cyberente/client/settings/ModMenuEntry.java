@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.client.updates;
+package de.datenente.cyberente.client.settings;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
@@ -32,6 +32,6 @@ public final class ModMenuEntry implements ModMenuApi {
 
     @Override
     public ConfigScreenFactory<OwnWindow> getModConfigScreenFactory() {
-        return behind -> UpdateSettingsWindow.of(behind, SettingsFile.ofGame());
+        return behind -> SettingsWindow.of(behind, SettingsFile.ofGame());
     }
 }

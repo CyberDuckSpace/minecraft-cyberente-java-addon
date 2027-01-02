@@ -52,9 +52,12 @@
   "cyberente_addon.update.refused.not_saved": "The file could not be saved.",
   "cyberente_addon.update.toast.ready": "Active after the next start",
   "cyberente_addon.update.toast.refused": "Update not installed",
-  "cyberente_addon.update.settings": "Updates of the mod",
+  "cyberente_addon.update.settings": "Settings of the mod",
   "cyberente_addon.update.settings.about": "What should happen when there is a new version?",
   "cyberente_addon.update.mode.ask": "Ask",
   "cyberente_addon.update.mode.automatic": "Always automatically",
-  "cyberente_addon.update.mode.off": "Do not look for it"
+  "cyberente_addon.update.mode.off": "Do not look for it",
+  "cyberente_addon.mode_frame.on": "Coloured frame in admin modes: on",
+  "cyberente_addon.mode_frame.off": "Coloured frame in admin modes: off",
+  "cyberente_addon.mode_frame.hint": "Glows around the screen while for example /vanish or /build is on"
 }

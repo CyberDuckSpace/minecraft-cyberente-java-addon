@@ -65,9 +65,18 @@ final class MenuReader {
         static final String OPEN = "open";
         static final String CLOSE = "close";
 
+        /** About no menu: the player is in a special mode, or not any more. */
+        static final String MODE = "mode";
+
         static Message of(String text) {
             JsonObject json = JsonParser.parseString(text).getAsJsonObject();
             return new Message(json.get("type").getAsString(), json.get("menu").getAsInt(), json);
+        }
+
+        /** Of a mode, like {@code #FFD740}; null if he is in none, or if it is no colour. */
+        @Nullable Integer color() {
+            String color = this.json.has("color") ? this.json.get("color").getAsString() : "";
+            return color.matches("#[0-9a-fA-F]{6}") ? Integer.decode(color) : null;
         }
     }
 

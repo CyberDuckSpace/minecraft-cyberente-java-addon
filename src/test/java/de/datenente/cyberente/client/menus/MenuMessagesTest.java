@@ -110,6 +110,15 @@ class MenuMessagesTest {
     }
 
     @Test
+    void readsTheColourOfAMode() throws Exception {
+        String mode = example("mode");
+        assertEquals(Message.MODE, Message.of(mode).type());
+        assertEquals(0xFFD740, Message.of(mode).color());
+        assertNull(Message.of(mode.replace("#FFD740", "yellow")).color());
+        assertNull(Message.of("{\"type\": \"mode\", \"menu\": 0}").color());
+    }
+
+    @Test
     void writesAnswers() throws Exception {
         Map<String, Object> values = Map.of("name", "Mond \"1\"", "size", "small", "amount", 2.5f);
         assertEquals(json(example("click")), json(MenuAnswer.click(8, 0, values)));

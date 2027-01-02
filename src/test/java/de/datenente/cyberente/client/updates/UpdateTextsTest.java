@@ -24,11 +24,14 @@
 package de.datenente.cyberente.client.updates;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import de.datenente.cyberente.client.updates.UpdateSettings.Mode;
+import de.datenente.cyberente.client.settings.ModSettings;
+import de.datenente.cyberente.client.settings.ModSettings.UpdateMode;
+import de.datenente.cyberente.client.settings.SettingsFile;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -55,7 +58,7 @@ class UpdateTextsTest {
     void everyReasonHasAText() throws IOException {
         List<String> keys = Stream.concat(
                         Arrays.stream(UpdateRefused.Reason.values()).map(UpdateRefused.Reason::key),
-                        Arrays.stream(Mode.values()).map(mode -> "cyberente_addon.update.mode." + mode.key()))
+                        Arrays.stream(UpdateMode.values()).map(mode -> "cyberente_addon.update.mode." + mode.key()))
                 .toList();
         for (String language : List.of("de_de", "en_us")) {
             JsonObject texts = texts(language);
@@ -95,16 +98,22 @@ class UpdateTextsTest {
     @Test
     void remembersTheDecision(@TempDir Path folder) throws IOException {
         SettingsFile file = new SettingsFile(folder.resolve("config").resolve("cyberente.json"));
-        assertEquals(UpdateSettings.DEFAULT, file.load());
+        assertEquals(ModSettings.DEFAULT, file.load());
         assertTrue(Files.readString(file.path()).contains("\"updates\": \"ask\""));
 
         file.change(settings -> settings.skipping("2.6.0"));
-        file.change(settings -> settings.with(Mode.AUTOMATIC));
-        assertEquals(new UpdateSettings(Mode.AUTOMATIC, "2.6.0"), file.load());
+        file.change(settings -> settings.with(UpdateMode.AUTOMATIC));
+        assertEquals(new ModSettings(UpdateMode.AUTOMATIC, "2.6.0", true), file.load());
+
+        // A file from before the frame
+        Files.writeString(file.path(), "{\"updates\": \"off\", \"skippedVersion\": null}");
+        assertEquals(new ModSettings(UpdateMode.OFF, null, true), file.load());
+        Files.writeString(file.path(), "{\"updates\": \"off\", \"modeFrame\": false}");
+        assertFalse(file.load().modeFrame());
 
         for (String broken : List.of("{", "", "[]", "{\"updates\": \"always\"}", "{\"updates\": 3}")) {
             Files.writeString(file.path(), broken);
-            assertEquals(Mode.ASK, file.load().mode(), broken);
+            assertEquals(UpdateMode.ASK, file.load().updates(), broken);
             assertEquals(broken, Files.readString(file.path()));
         }
     }

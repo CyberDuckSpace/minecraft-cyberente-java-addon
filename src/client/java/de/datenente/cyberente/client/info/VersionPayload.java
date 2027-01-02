@@ -34,8 +34,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
 /**
- * Never sent: the name of the channel tells the server which version of the mod this client has, so it can say when there
- * is a newer one.
+ * Never sent: the names of these channels tell the server about this client. One is the version of the mod, so the server
+ * can say when there is a newer one.
  */
 public record VersionPayload(Type<VersionPayload> type) implements CustomPacketPayload {
 
@@ -44,6 +44,9 @@ public record VersionPayload(Type<VersionPayload> type) implements CustomPacketP
     /** The CyberEnte server looks for it. */
     private static final String PATH = "mod/";
 
+    /** A click on a command in a menu opens the chat with it. To an older mod the server writes it into the chat. */
+    private static final String TYPES_COMMANDS = "window_commands/1";
+
     public static void register() {
         String version = FabricLoader.getInstance()
                 .getModContainer(CyberEnte.MOD_ID)
@@ -51,7 +54,12 @@ public record VersionPayload(Type<VersionPayload> type) implements CustomPacketP
                 .getMetadata()
                 .getVersion()
                 .getFriendlyString();
-        Type<VersionPayload> type = new Type<>(channel(version));
+        announce(channel(version));
+        announce(Identifier.fromNamespaceAndPath(NAMESPACE, TYPES_COMMANDS));
+    }
+
+    private static void announce(Identifier channel) {
+        Type<VersionPayload> type = new Type<>(channel);
         StreamCodec<FriendlyByteBuf, VersionPayload> codec =
                 CustomPacketPayload.codec((payload, buffer) -> {}, buffer -> {
                     buffer.skipBytes(buffer.readableBytes());
