@@ -40,6 +40,7 @@ import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.ClickEvent;
@@ -343,6 +344,11 @@ final class MenuScreen extends Screen {
 
     /** Links in texts do what they do in the chat. The question before a website ends the menu. */
     private void clickLink(ClickEvent event) {
+        // The line to type in is only in the chat
+        if (event instanceof ClickEvent.SuggestCommand suggested) {
+            this.minecraft.gui.setScreen(new ChatScreen(suggested.command(), false));
+            return;
+        }
         this.clickingLink = true;
         defaultHandleGameClickEvent(event, this.minecraft, event instanceof ClickEvent.OpenUrl ? null : this);
         this.clickingLink = false;
