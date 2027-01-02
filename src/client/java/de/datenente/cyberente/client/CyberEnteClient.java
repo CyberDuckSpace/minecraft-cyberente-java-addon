@@ -29,10 +29,12 @@ import de.datenente.cyberente.client.cars.BattleCarRenderer;
 import de.datenente.cyberente.client.cars.ColoredCarRenderer;
 import de.datenente.cyberente.client.info.VersionPayload;
 import de.datenente.cyberente.client.menus.ServerMenus;
+import de.datenente.cyberente.client.modes.ModeFrame;
 import de.datenente.cyberente.client.seats.SmoothSeats;
 import de.datenente.cyberente.client.servercars.ServerCars;
 import de.datenente.cyberente.client.serveritems.ServerItems;
 import de.datenente.cyberente.client.serverships.ServerShips;
+import de.datenente.cyberente.client.settings.SettingsFile;
 import de.datenente.cyberente.client.updates.Updates;
 import de.datenente.cyberente.info.ModOnServer;
 import net.fabricmc.api.ClientModInitializer;
@@ -57,6 +59,7 @@ public class CyberEnteClient implements ClientModInitializer {
         ServerShips.register();
         ServerItems.register();
         ServerMenus.register();
+        ModeFrame.register(SettingsFile.ofGame().load().modeFrame());
         VersionPayload.register();
         Updates.start();
     }

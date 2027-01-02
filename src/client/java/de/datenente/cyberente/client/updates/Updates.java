@@ -26,7 +26,9 @@ package de.datenente.cyberente.client.updates;
 import de.datenente.cyberente.CyberEnte;
 import de.datenente.cyberente.client.menus.OwnWindow;
 import de.datenente.cyberente.client.menus.OwnWindow.Content;
-import de.datenente.cyberente.client.updates.UpdateSettings.Mode;
+import de.datenente.cyberente.client.settings.ModSettings;
+import de.datenente.cyberente.client.settings.ModSettings.UpdateMode;
+import de.datenente.cyberente.client.settings.SettingsFile;
 import java.io.IOException;
 import java.util.Optional;
 import java.util.concurrent.Executor;
@@ -91,17 +93,17 @@ public final class Updates {
     }
 
     // region In the background
-    private void look(UpdateSettings decided) {
+    private void look(ModSettings decided) {
         try {
             Optional<Version> waiting = this.updater.waiting();
             waiting.ifPresent(version -> inGame(client -> toast(client, "toast.ready", version.getFriendlyString())));
-            if (decided.mode() == Mode.OFF) return;
+            if (decided.updates() == UpdateMode.OFF) return;
             Optional<Release> newest = this.updater
                     .newest()
                     .filter(release -> waiting.isEmpty() || release.version().compareTo(waiting.get()) > 0);
             if (newest.isEmpty()) return;
             Release release = newest.get();
-            if (decided.mode() == Mode.AUTOMATIC && this.updater.canInstall()) install(release);
+            if (decided.updates() == UpdateMode.AUTOMATIC && this.updater.canInstall()) install(release);
             else if (!release.version().getFriendlyString().equals(decided.skippedVersion()))
                 inGame(client -> this.offered = release);
         } catch (IOException e) {
@@ -173,7 +175,7 @@ public final class Updates {
 
         @Override
         public void always() {
-            Updates.this.file.change(settings -> settings.with(Mode.AUTOMATIC));
+            Updates.this.file.change(settings -> settings.with(UpdateMode.AUTOMATIC));
             now();
         }
 

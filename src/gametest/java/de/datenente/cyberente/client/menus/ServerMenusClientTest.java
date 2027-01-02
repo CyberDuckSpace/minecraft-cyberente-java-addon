@@ -27,6 +27,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.InputConstants;
+import de.datenente.cyberente.client.modes.ModeFrame;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.lang.reflect.Method;
@@ -34,6 +36,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
+import javax.imageio.ImageIO;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.TestInput;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -41,8 +44,10 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.dialog.DialogScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
@@ -57,6 +62,9 @@ public class ServerMenusClientTest implements FabricClientGameTest {
 
     private static final int USUAL_WIDTH = 854;
     private static final int USUAL_HEIGHT = 480;
+
+    /** Sum of the differences of two colours that are the same for the eye. */
+    private static final int SAME_COLOR = 30;
 
     private final List<JsonObject> answers = new CopyOnWriteArrayList<>();
     private int number = 100;
@@ -80,6 +88,8 @@ public class ServerMenusClientTest implements FabricClientGameTest {
             staysUntilTheNextMenu(context, server);
             staysAwayAfterADialog(context, server, world);
             keepsTheWindowAfterALink(context, server);
+            typesACommand(context, server);
+            showsTheFrameOfAMode(context, server);
             fillsInAPage(context, server);
             usesTheKeys(context, server);
             fitsEveryScreen(context, server);
@@ -320,12 +330,46 @@ public class ServerMenusClientTest implements FabricClientGameTest {
     }
 
     private void keepsTheWindowAfterALink(ClientGameTestContext context, Consumer<String> server) {
-        JsonObject menu = example("open-list");
         JsonObject command = new JsonObject();
         command.addProperty("action", "run_command");
         command.addProperty("command", "/help");
+        MenuScreen window = clicksALink(context, server, command);
+        context.waitTicks(5);
+        check(screen(context) == window, "the window stays");
+        click(context, "Verkaufen");
+        clicked(answer(1, "click"), 1);
+        context.runOnClient(client -> client.gui.setScreen(null));
+        context.waitTicks(5);
+        this.answers.clear();
+    }
+
+    /** A command to type opens the chat with it, and the menu is over. */
+    private void typesACommand(ClientGameTestContext context, Consumer<String> server) {
+        this.answers.clear();
+        JsonObject command = new JsonObject();
+        command.addProperty("action", "suggest_command");
+        command.addProperty("command", "/home ");
+        clicksALink(context, server, command);
+        context.waitTicks(2);
+        context.runOnClient(client -> {
+            check(client.gui.screen() instanceof ChatScreen, "the chat: " + client.gui.screen());
+            EditBox line = (EditBox) client.gui.screen().children().stream()
+                    .filter(EditBox.class::isInstance)
+                    .findFirst()
+                    .orElseThrow();
+            check(line.getValue().equals("/home "), "typed: " + line.getValue());
+            client.gui.setScreen(null);
+        });
+        context.waitFor(client -> !this.answers.isEmpty());
+        check(this.answers.getFirst().get("type").getAsString().equals("closed"), "the server knows it");
+        this.answers.clear();
+    }
+
+    /** With the real mouse, on the first words of the window. */
+    private MenuScreen clicksALink(ClientGameTestContext context, Consumer<String> server, JsonObject click) {
+        JsonObject menu = example("open-list");
         JsonObject link = text("Alle Befehle");
-        link.add("click_event", command);
+        link.add("click_event", click);
         JsonArray texts = new JsonArray();
         texts.add(link);
         menu.add("texts", texts);
@@ -342,13 +386,50 @@ public class ServerMenusClientTest implements FabricClientGameTest {
         context.getInput().setCursorPos(place[0], place[1]);
         context.waitTicks(2);
         context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
-        context.waitTicks(5);
-        check(screen(context) == window, "the window stays");
-        click(context, "Verkaufen");
-        clicked(answer(1, "click"), 1);
-        context.runOnClient(client -> client.gui.setScreen(null));
-        context.waitTicks(5);
-        this.answers.clear();
+        return window;
+    }
+
+    /** Around the whole screen, and only as long as the server says it. */
+    private static void showsTheFrameOfAMode(ClientGameTestContext context, Consumer<String> server) {
+        boolean wasHidden = context.computeOnClient(client -> {
+            client.gui.setScreen(null);
+            boolean isHidden = client.gui.hud.isHidden();
+            if (isHidden) client.gui.hud.toggle();
+            return isHidden;
+        });
+        int plain = edge(context, "mode-frame-none");
+        for (String color : List.of("#FFD740", "#FF4B4B")) {
+            server.accept("{\"type\": \"mode\", \"menu\": 0, \"color\": \"" + color + "\"}");
+            int seen = edge(context, "mode-frame-" + color.substring(1));
+            check(
+                    distance(seen, Integer.decode(color)) < distance(plain, Integer.decode(color)) / 2,
+                    color + " looks like " + Integer.toHexString(seen));
+        }
+        context.runOnClient(client -> ModeFrame.switchTo(false));
+        check(distance(edge(context, "mode-frame-off"), plain) < SAME_COLOR, "switched off");
+        context.runOnClient(client -> ModeFrame.switchTo(true));
+        server.accept("{\"type\": \"mode\", \"menu\": 0}");
+        check(distance(edge(context, "mode-frame-over"), plain) < SAME_COLOR, "the mode is over");
+        if (wasHidden) context.runOnClient(client -> client.gui.hud.toggle());
+    }
+
+    /** The colour at the right edge, away from the chat. */
+    private static int edge(ClientGameTestContext context, String name) {
+        context.waitTicks(2);
+        try {
+            BufferedImage picture = ImageIO.read(context.takeScreenshot(name).toFile());
+            return picture.getRGB(picture.getWidth() - 1, picture.getHeight() / 3) & 0xFFFFFF;
+        } catch (IOException exception) {
+            throw new UncheckedIOException(exception);
+        }
+    }
+
+    private static int distance(int one, int other) {
+        int sum = 0;
+        for (int shift = 0; shift <= 16; shift += 8) {
+            sum += Math.abs((one >> shift & 0xFF) - (other >> shift & 0xFF));
+        }
+        return sum;
     }
 
     private String close() {

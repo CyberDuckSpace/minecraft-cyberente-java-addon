@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.client.updates;
+package de.datenente.cyberente.client.settings;
 
 import java.util.Arrays;
 import java.util.Locale;
@@ -32,12 +32,13 @@ import org.jspecify.annotations.Nullable;
  * What the player decided.
  *
  * @param skippedVersion he does not want to be asked about; null if there is none
+ * @param modeFrame whether the screen has a frame while he is in a special mode of the server
  */
-record UpdateSettings(Mode mode, @Nullable String skippedVersion) {
+public record ModSettings(UpdateMode updates, @Nullable String skippedVersion, boolean modeFrame) {
 
-    static final UpdateSettings DEFAULT = new UpdateSettings(Mode.ASK, null);
+    public static final ModSettings DEFAULT = new ModSettings(UpdateMode.ASK, null, true);
 
-    enum Mode {
+    public enum UpdateMode {
         ASK,
         /** Installs without asking. */
         AUTOMATIC,
@@ -45,22 +46,26 @@ record UpdateSettings(Mode mode, @Nullable String skippedVersion) {
         OFF;
 
         /** In the file and in the names of the texts. */
-        String key() {
+        public String key() {
             return name().toLowerCase(Locale.ROOT);
         }
 
-        static Optional<Mode> of(@Nullable String key) {
+        static Optional<UpdateMode> of(@Nullable String key) {
             return Arrays.stream(values())
                     .filter(mode -> mode.key().equals(key))
                     .findFirst();
         }
     }
 
-    UpdateSettings with(Mode next) {
-        return new UpdateSettings(next, this.skippedVersion);
+    public ModSettings with(UpdateMode next) {
+        return new ModSettings(next, this.skippedVersion, this.modeFrame);
     }
 
-    UpdateSettings skipping(String version) {
-        return new UpdateSettings(this.mode, version);
+    public ModSettings skipping(String version) {
+        return new ModSettings(this.updates, version, this.modeFrame);
+    }
+
+    ModSettings withModeFrame(boolean isOn) {
+        return new ModSettings(this.updates, this.skippedVersion, isOn);
     }
 }
